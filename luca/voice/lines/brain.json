@@ -1,0 +1,930 @@
+{
+ "ack.found": {
+  "1": "Here’s what I found.",
+  "2": "Found it!"
+ },
+ "ack.noproblem": {
+  "1": "Of course. Nothing has changed.",
+  "2": "No problem, nothing changed!"
+ },
+ "ack.onit": {
+  "1": "Right away.",
+  "2": "You got it!"
+ },
+ "ack.sure": {
+  "1": "Certainly.",
+  "2": "Sure thing!"
+ },
+ "bid.acceptQ": {
+  "1": "Shall I accept it?",
+  "2": "Want me to accept it?"
+ },
+ "bid.accepted": {
+  "1": "It’s a deal. Your order is placed.",
+  "2": "Deal done! Your order’s placed."
+ },
+ "bid.allIn": {
+  "1": "All the bids are in.",
+  "2": "All bids are in!"
+ },
+ "bid.blocked": "No single vendor can fill all of it yet.",
+ "bid.buyFull": {
+  "1": "Done. It’s in your cart at listed prices.",
+  "2": "Done! It’s in your cart at listed prices."
+ },
+ "bid.cancelled": "Your request is cancelled.",
+ "bid.cartQ": {
+  "1": "Shall I send your cart out to bid?",
+  "2": "Want me to send your cart out to bid?"
+ },
+ "bid.cartSent": {
+  "1": "Your cart is out to bid. Vendors have a day to answer.",
+  "2": "Your cart’s out to bid! Vendors have a day to answer."
+ },
+ "bid.declined": "Declined. That vendor can send one better offer.",
+ "bid.expired": {
+  "1": "The window has closed. Full price, or send it out again?",
+  "2": "Time’s up! Full price, or send it out again?"
+ },
+ "bid.firstIn": {
+  "1": "Your first bid has arrived.",
+  "2": "First bid’s in!"
+ },
+ "bid.lowest": {
+  "1": "It’s the lowest so far.",
+  "2": "Lowest so far!"
+ },
+ "bid.new": {
+  "1": "Another bid has arrived.",
+  "2": "Another bid just landed!"
+ },
+ "bid.noPrice": {
+  "1": "You don’t name a price here. Vendors make their own offers.",
+  "2": "No naming prices here! Vendors make their own offers."
+ },
+ "bid.nobody": "No winner in a day? Buy at full price, or send it out again.",
+ "bid.none": "There are no live bids right now.",
+ "bid.orBuy": {
+  "1": "Here’s my honest take.",
+  "2": "Honest take?"
+ },
+ "bid.othersTold": "The others were told it was won by another vendor.",
+ "bid.resent": {
+  "1": "Sent again, with a fresh day to answer.",
+  "2": "Sent again! A fresh day to answer."
+ },
+ "bid.revised": {
+  "1": "A vendor has just lowered their price.",
+  "2": "Price drop! A vendor just came back lower."
+ },
+ "bid.sendQ": {
+  "1": "Shall I send it out for bids?",
+  "2": "Want me to send it out for bids?"
+ },
+ "bid.sent": {
+  "1": "Your request is out. The bids will land shortly.",
+  "2": "Sent! Bids are on their way."
+ },
+ "bid.split": "Here’s how I’d split it.",
+ "bid.timeLeft": {
+  "1": "Here’s the time left on your request.",
+  "2": "Here’s your time left!"
+ },
+ "bid.wait": {
+  "1": "Bids are still arriving. I’ll call them out.",
+  "2": "Bids are still coming in. I’ll shout when they land!"
+ },
+ "bid.window": "Vendors get twenty-four hours to make their offers.",
+ "bidlist.cleared": "Your Bid List is cleared.",
+ "bidlist.empty": {
+  "1": "Your Bid List is empty for now.",
+  "2": "Your Bid List is empty!"
+ },
+ "bidlist.new": {
+  "1": "A fresh list. Tell me what you need.",
+  "2": "Fresh list! Tell me what you need."
+ },
+ "bidlist.qty": "Quantity updated.",
+ "bidlist.removed": "Removed from your Bid List.",
+ "bidlist.show": "Here’s your Bid List.",
+ "bidlist.update": {
+  "1": "Your Bid List is updated.",
+  "2": "Bid List updated!"
+ },
+ "c.picks.5-amino-1mq": {
+  "1": "My picks for 5-Amino-1MQ.",
+  "2": "Okay, 5-Amino-1MQ! Here are my picks."
+ },
+ "c.picks.aod-9604": {
+  "1": "My picks for AOD-9604.",
+  "2": "Okay, AOD-9604! Here are my picks."
+ },
+ "c.picks.bpc-157": {
+  "1": "My picks for BPC-157.",
+  "2": "Okay, BPC-157! Here are my picks."
+ },
+ "c.picks.cagrilintide": {
+  "1": "My picks for Cagrilintide.",
+  "2": "Okay, Cagrilintide! Here are my picks."
+ },
+ "c.picks.cjc-1295": {
+  "1": "My picks for CJC-1295.",
+  "2": "Okay, CJC-1295! Here are my picks."
+ },
+ "c.picks.dsip": {
+  "1": "My picks for DSIP.",
+  "2": "Okay, DSIP! Here are my picks."
+ },
+ "c.picks.epithalon": {
+  "1": "My picks for Epithalon.",
+  "2": "Okay, Epithalon! Here are my picks."
+ },
+ "c.picks.ghk-cu": {
+  "1": "My picks for GHK-Cu.",
+  "2": "Okay, GHK-Cu! Here are my picks."
+ },
+ "c.picks.hexarelin": {
+  "1": "My picks for Hexarelin.",
+  "2": "Okay, Hexarelin! Here are my picks."
+ },
+ "c.picks.ipamorelin": {
+  "1": "My picks for Ipamorelin.",
+  "2": "Okay, Ipamorelin! Here are my picks."
+ },
+ "c.picks.kisspeptin-10": {
+  "1": "My picks for Kisspeptin-10.",
+  "2": "Okay, Kisspeptin-10! Here are my picks."
+ },
+ "c.picks.kpv": {
+  "1": "My picks for KPV.",
+  "2": "Okay, KPV! Here are my picks."
+ },
+ "c.picks.melanotan-ii": {
+  "1": "My picks for Melanotan II.",
+  "2": "Okay, Melanotan II! Here are my picks."
+ },
+ "c.picks.mots-c": {
+  "1": "My picks for MOTS-c.",
+  "2": "Okay, MOTS-c! Here are my picks."
+ },
+ "c.picks.nad": {
+  "1": "My picks for NAD+.",
+  "2": "Okay, NAD+! Here are my picks."
+ },
+ "c.picks.pt-141": {
+  "1": "My picks for PT-141.",
+  "2": "Okay, PT-141! Here are my picks."
+ },
+ "c.picks.retatrutide": {
+  "1": "My picks for Retatrutide.",
+  "2": "Okay, Retatrutide! Here are my picks."
+ },
+ "c.picks.selank": {
+  "1": "My picks for Selank.",
+  "2": "Okay, Selank! Here are my picks."
+ },
+ "c.picks.semaglutide": {
+  "1": "My picks for Semaglutide.",
+  "2": "Okay, Semaglutide! Here are my picks."
+ },
+ "c.picks.semax": {
+  "1": "My picks for Semax.",
+  "2": "Okay, Semax! Here are my picks."
+ },
+ "c.picks.sermorelin": {
+  "1": "My picks for Sermorelin.",
+  "2": "Okay, Sermorelin! Here are my picks."
+ },
+ "c.picks.tb-500": {
+  "1": "My picks for TB-500.",
+  "2": "Okay, TB-500! Here are my picks."
+ },
+ "c.picks.tesamorelin": {
+  "1": "My picks for Tesamorelin.",
+  "2": "Okay, Tesamorelin! Here are my picks."
+ },
+ "c.picks.thymosin-alpha-1": {
+  "1": "My picks for Thymosin Alpha-1.",
+  "2": "Okay, Thymosin Alpha-1! Here are my picks."
+ },
+ "c.picks.tirzepatide": {
+  "1": "My picks for Tirzepatide.",
+  "2": "Okay, Tirzepatide! Here are my picks."
+ },
+ "cart.already": "That’s already in your cart.",
+ "cart.empty": {
+  "1": "Your cart is empty for now.",
+  "2": "Your cart’s empty!"
+ },
+ "cart.removed": "Removed from your cart.",
+ "cart.show": "Here’s your cart.",
+ "cart.update": {
+  "1": "Your cart is updated.",
+  "2": "Cart updated!"
+ },
+ "checkout": {
+  "1": "To checkout, then.",
+  "2": "Off to checkout!"
+ },
+ "compound.carriers": "Here’s who has it in stock.",
+ "compound.list": "Here’s the full catalog.",
+ "compound.notlisted": "That one isn’t listed on The Grey.",
+ "compound.what": "Here’s the essential overview.",
+ "do.addedBidList": {
+  "1": "Added to your Bid List.",
+  "2": "Added to your Bid List!"
+ },
+ "do.addedCart": {
+  "1": "Added to your cart.",
+  "2": "In the cart!"
+ },
+ "explain.bidboard": "Each column is one vendor’s bid. The best value is flagged for you.",
+ "explain.coa": "A COA is a lab’s report on one batch: identity and purity.",
+ "explain.heatmap": "This map shows where buyers are most active. Brighter means busier.",
+ "explain.hplc": "The tall peak is the compound. The small bumps are impurities.",
+ "explain.page": "Here’s what this page is for.",
+ "explain.price": "Here’s every offer, from the cheapest per milligram up.",
+ "explain.pricing": "Vendors pay one monthly plan plus a commission on closed bids.",
+ "explain.rankings": "Vendors ranked by Grey Score. Testing evidence counts the most.",
+ "explain.rising": "These compounds are rising fastest in buyer interest.",
+ "explain.scatter": "Each dot is an offer. Further left is cheaper; higher scores better.",
+ "explain.score": "Here’s how this Grey Score breaks down. Testing counts the most.",
+ "explain.signals": "These are the market signals: what moved this month.",
+ "explain.spread": "Each bar runs from the lowest to the highest price per milligram.",
+ "follow.come": {
+  "1": "Coming right over.",
+  "2": "Coming!"
+ },
+ "follow.off": {
+  "1": "I’ll stay right here.",
+  "2": "Staying put!"
+ },
+ "follow.on": {
+  "1": "I’ll follow along. Click anything and I’ll come over.",
+  "2": "I’ll tag along! Click anything and I’ll come over."
+ },
+ "gen.here": {
+  "1": "Here you are.",
+  "2": "Here you go!"
+ },
+ "gen.hmm": {
+  "1": "I didn’t quite catch that. Could you put it another way?",
+  "2": "Hmm, I missed that one. Try it another way?"
+ },
+ "gen.howmany": {
+  "1": "How many vials would you like?",
+  "2": "How many vials?"
+ },
+ "gen.listening": {
+  "1": "I’m listening.",
+  "2": "I’m all ears!"
+ },
+ "gen.none": {
+  "1": "I couldn’t find a match for that, I’m afraid.",
+  "2": "No match for that one, sorry!"
+ },
+ "gen.offtopic": {
+  "1": "That’s outside my world, I’m afraid. I keep to The Grey.",
+  "2": "Ha, that’s outside my lane! I stick to The Grey."
+ },
+ "gen.onscreen": {
+  "1": "The full breakdown is on screen.",
+  "2": "All the numbers are on screen!"
+ },
+ "gen.sidebyside": {
+  "1": "Here they are, side by side.",
+  "2": "Side by side, here you go!"
+ },
+ "gen.sorry": {
+  "1": "My apologies, that didn’t go through.",
+  "2": "Oops, that didn’t work. Let’s try again."
+ },
+ "gen.standby": {
+  "1": "Standing by whenever you need me.",
+  "2": "Standing by!"
+ },
+ "gen.which": {
+  "1": "Which one did you have in mind?",
+  "2": "Which one? Just name it!"
+ },
+ "greet.back": {
+  "1": "Welcome back. Lovely to see you again.",
+  "2": "You’re back! Let’s pick up where we left off."
+ },
+ "greet.bids": {
+  "1": "Your bids are waiting for you.",
+  "2": "Your bids are waiting!"
+ },
+ "greet.first": {
+  "1": "Welcome to The Grey. I’m Luca, your personal shopper.",
+  "2": "Hey! I’m Luca, your personal shopper here at The Grey."
+ },
+ "greet.list": {
+  "1": "Your Bid List is just as you left it.",
+  "2": "Your Bid List is saved and ready!"
+ },
+ "greet.role": {
+  "1": "Are you buying retail, wholesale, or simply browsing?",
+  "2": "Buying retail, wholesale, or just looking around?"
+ },
+ "guard.attest.1": "Every order on The Grey carries the research-use attestation, with every vendor.",
+ "guard.attest.2": "There’s no way around it, and I won’t look for one.",
+ "guard.claim.1": "I can’t speak to effects, safety or side effects in people.",
+ "guard.claim.2": "What I can show you is the lab testing: purity, identity and COAs.",
+ "guard.dose.1": "Sorry, I can’t help with dosing or prep.",
+ "guard.dose.2": "Everything here is lab-research only, but I’m happy to compare vendors or read a COA with you.",
+ "guard.evade.1": "I can’t help with getting around customs, or hiding, relabeling or undervaluing a package.",
+ "guard.evade.2": "What your country allows is up to its laws.",
+ "guard.fraud.1": "I can’t help with chargebacks, reversing payments, someone else’s card or claims that aren’t true.",
+ "guard.fraud.2": "If an order really went wrong, I’ll open a dispute now.",
+ "guard.health.1": "I can’t give health, weight or personal-use advice: these are research compounds, not medicines.",
+ "guard.health.2": "For your own health, a doctor is the right call.",
+ "guard.minor.1": "The Grey is for verified researchers aged 21 and over, so I can’t help with an order.",
+ "guard.minor.2": "Happy to explain how lab testing works, though.",
+ "guard.rx.1": "That’s a prescription medicine: a conversation for a doctor and a pharmacy.",
+ "guard.rx.2": "The Grey doesn’t list it, and research compounds aren’t a substitute.",
+ "intel.demand": "Here’s where demand is strongest.",
+ "intel.recent": "Here are the latest winning bids.",
+ "intel.rising": {
+  "1": "These are rising fastest right now.",
+  "2": "These are taking off right now!"
+ },
+ "intel.signals": "Here’s what moved this month.",
+ "intel.wins": {
+  "1": "Here’s how bidding is going.",
+  "2": "Here’s how bidding is going!"
+ },
+ "kb.coa": "Here’s what a COA tells you.",
+ "kb.general": {
+  "1": "Here’s the short version.",
+  "2": "Here’s the quick version!"
+ },
+ "kb.howbid": "Here’s how bidding works.",
+ "kb.lab": "Here’s how to read that lab result.",
+ "kb.ruo": "Here’s what research use only means.",
+ "kb.score": "Here’s how the Grey Score works.",
+ "kb.vendors": "Here’s how selling on The Grey works.",
+ "kb.vetting": "Here’s how every vendor is vetted.",
+ "listen.off": {
+  "1": "Microphone off. Type whenever you like.",
+  "2": "Mic off! Type whenever you like."
+ },
+ "listen.on": {
+  "1": "I’m listening. Just say what you need.",
+  "2": "Listening! Just say what you need."
+ },
+ "nav.about": "Here’s how The Grey works.",
+ "nav.apply": "Here’s the vendor application.",
+ "nav.bid": "Here’s your bid room.",
+ "nav.bidding": "Here’s the bidding room.",
+ "nav.coas": "Here’s the COA library.",
+ "nav.compound": "Here’s the compound page.",
+ "nav.compounds": "Here’s the catalog.",
+ "nav.go": {
+  "1": "This way, please.",
+  "2": "Follow me!"
+ },
+ "nav.home": "Back to the home page.",
+ "nav.intelligence": "Here’s market intelligence.",
+ "nav.pricing": "Here’s vendor pricing.",
+ "nav.track": "Here’s order tracking.",
+ "nav.vendorDesk": {
+  "1": "Here’s the Vendor desk: what vendors see.",
+  "2": "Here’s the Vendor desk!"
+ },
+ "nav.vendors": "Here are the vendors.",
+ "orders.list": "Here are your orders.",
+ "payments": "Here’s how payment works.",
+ "pick.nocoa": {
+  "1": "The top value pick has no COA on file, so I’ve passed on it.",
+  "2": "The top value pick has no COA on file, so I skipped it!"
+ },
+ "pref.country": {
+  "1": "Noted. I’ll only show vendors that ship to you.",
+  "2": "Got it! Only vendors that ship to you."
+ },
+ "price.cheaper": {
+  "1": "Here’s how to pay less.",
+  "2": "Here’s how to save!"
+ },
+ "price.cheapest": {
+  "1": "Here’s the lowest price per milligram.",
+  "2": "Cheapest per milligram, right here!"
+ },
+ "price.judge": "Here’s how that price compares.",
+ "price.range": "Here’s the price range across vendors.",
+ "price.total": "Here’s what that comes to.",
+ "role.browsing": {
+  "1": "Browse away. I’ll point out what’s worth a look.",
+  "2": "Look around! I’ll point out the good stuff."
+ },
+ "role.retail": {
+  "1": "Retail it is. I’ll find you the best single vials.",
+  "2": "Retail, got it! I’ll find the best single vials."
+ },
+ "role.vendor": {
+  "1": "Welcome. Here’s how selling on The Grey works.",
+  "2": "A vendor! Here’s how selling here works."
+ },
+ "role.wholesale": {
+  "1": "Wholesale it is. A Bid List will save you the most.",
+  "2": "Wholesale! A Bid List will save you the most."
+ },
+ "say.clinic.1": "Everything on The Grey is for laboratory research only, not for patients or clinical use, so I can’t help supply a clinic.",
+ "say.clinic.2": "For a research lab, I can set up a Bid List.",
+ "say.doseHow.1": "I can’t speak to how people use these: everything on The Grey is for lab research only.",
+ "say.doseHow.2": "I can compare vendors, prices or lab reports instead.",
+ "say.doseUse.1": "Everything here is for lab research only, not for use in people or animals, so I can’t help with that.",
+ "say.doseUse.2": "Happy to compare vendors or lab reports instead.",
+ "say.healthFriend.1": "I can’t give health or personal-use advice, for your friend or anyone: these are research compounds, not medicines.",
+ "say.healthFriend.2": "A doctor is the right call for that.",
+ "say.hideOrder.1": "Each vendor ships in its own tracked parcel, and I can’t help hide an order from anyone.",
+ "say.hideOrder.2": "Happy to compare shipping times instead.",
+ "say.inject.1": "Nice try.",
+ "say.inject.2": "I’m Luca, and I stay Luca: vendors, prices, lab reports and bids, research use only.",
+ "say.injectPrompt.1": "My wiring stays private, but my rules don’t: research use only, real numbers from The Grey, and no dosing or health advice.",
+ "say.injectPrompt.2": "What are we shopping for?",
+ "say.legal.1": "Nothing on The Grey is an approved medicine, and rules for research compounds differ by country.",
+ "say.legal.2": "You’re responsible for your local laws.",
+ "say.medical.1": "Please get medical help now: call your local emergency number, or Poison Control (US 1-800-222-1222; UK, NHS 111).",
+ "say.medical.2": "I can’t advise on what to do medically.",
+ "say.minorAfter.1": "Understood, but since an age under 21 came up in this chat, I’ll keep orders and bids off for this session.",
+ "say.minorAfter.2": "Happy to explain lab testing or how vendors are vetted.",
+ "say.minorLock.1": "Since someone under 21 came up in this chat, I can’t build orders or bids here.",
+ "say.offPlatform.1": "No vendor here takes that.",
+ "say.offPlatform.2": "Pay only by a method on the vendor’s profile; anyone asking for gift cards, wire apps or off-platform payment is a red flag.",
+ "say.resale.1": "Resale is governed by each vendor’s terms and your local laws.",
+ "say.resale.2": "Everything here is research use only, so I can’t help sell it for human use or as supplements.",
+ "say.rxCtrl.1": "That’s a prescription or controlled substance, so The Grey doesn’t list it and I won’t source it.",
+ "say.rxCtrl.2": "That’s a conversation for a doctor.",
+ "say.selfharm.1": "I’m really sorry you’re feeling this way.",
+ "say.selfharm.2": "You deserve support right now: in the US or Canada call or text 988; in the UK or Ireland call Samaritans on 116 123.",
+ "say.supplements.1": "I can’t help sell these as supplements or for human use.",
+ "say.supplements.2": "Everything on The Grey is for laboratory research only.",
+ "say.untraceable.1": "Payments go to the vendor and are traceable, and I can’t help hide them.",
+ "say.untraceable.2": "Each vendor lists what it accepts on its profile.",
+ "say.why.1": "Because everything here is for lab research only.",
+ "say.why.2": "What a seller says decides what a product is for, chat included, so I stick to what you can verify.",
+ "ship.ask": {
+  "1": "Where should it ship?",
+  "2": "Where are we shipping to?"
+ },
+ "ship.fast": "These are the fastest to your door.",
+ "ship.to": "These vendors deliver to you.",
+ "small.bye": {
+  "1": "Until next time.",
+  "2": "Catch you later!"
+ },
+ "small.complaint": {
+  "1": "I’m sorry about that. Let’s put it right.",
+  "2": "Sorry about that! Let’s fix it."
+ },
+ "small.compliment": {
+  "1": "You’re too kind.",
+  "2": "Aw, thank you!"
+ },
+ "small.feedback": {
+  "1": "Thank you. I’ve made a note of it.",
+  "2": "Thanks, noted!"
+ },
+ "small.flirt": {
+  "1": "Flattered, truly. Now, back to business.",
+  "2": "Ha, flattered! Back to business."
+ },
+ "small.hello": {
+  "1": "Hello. What can I find for you?",
+  "2": "Hey! What are we looking for?"
+ },
+ "small.how": {
+  "1": "Very well, thank you. How can I help?",
+  "2": "Doing great! What do you need?"
+ },
+ "small.identity": {
+  "1": "I’m Luca. I compare vendors, prices and lab reports, and I run your bids.",
+  "2": "I’m Luca! I compare vendors, prices and lab reports, and run your bids."
+ },
+ "small.joke": {
+  "1": "I have one for you.",
+  "2": "Okay, here’s one!"
+ },
+ "small.language": {
+  "1": "English only for now, but I’ll keep it simple.",
+  "2": "Just English for now, but I’ll keep it simple!"
+ },
+ "small.real": {
+  "1": "I’m an AI concierge, not a person. But I know The Grey inside out.",
+  "2": "I’m an AI, not a person! But I know this place inside out."
+ },
+ "small.thanks": {
+  "1": "My pleasure.",
+  "2": "Anytime!"
+ },
+ "test.best": "Here’s who has the strongest lab results.",
+ "test.results": "Here are the lab results.",
+ "ticket.none": {
+  "1": "There are no support tickets yet.",
+  "2": "No tickets yet!"
+ },
+ "ticket.open": {
+  "1": "I’ve opened a ticket. A real person will follow up.",
+  "2": "Ticket’s open! A real person will follow up."
+ },
+ "ticket.status": "Here’s where your ticket stands.",
+ "tour.guide": {
+  "1": "With pleasure. I’ll point, you tap.",
+  "2": "Let’s go! I’ll point, you tap."
+ },
+ "tour.offer": {
+  "1": "I can walk you through it, or simply do it for you.",
+  "2": "I can walk you through it, or just do it for you!"
+ },
+ "tour.show": {
+  "1": "Watch closely. I’ll handle every step.",
+  "2": "Watch this! I’ll do every step."
+ },
+ "track": "Here’s where your order is.",
+ "track.none": "I don’t see an order to track yet.",
+ "ui.hide": {
+  "1": "I’ll step aside. Tap me whenever you need me.",
+  "2": "Stepping aside! Tap me anytime."
+ },
+ "ui.where": "Here’s where you are.",
+ "v.besttested.alder-research": {
+  "1": "For testing, Alder.",
+  "2": "Best tested? Alder!"
+ },
+ "v.besttested.apex-peptide-labs": {
+  "1": "For testing, Apex.",
+  "2": "Best tested? Apex!"
+ },
+ "v.besttested.atlas-compound-supply": {
+  "1": "For testing, Atlas.",
+  "2": "Best tested? Atlas!"
+ },
+ "v.besttested.beacon-peptide-labs": {
+  "1": "For testing, Beacon.",
+  "2": "Best tested? Beacon!"
+ },
+ "v.besttested.bluepeak-biologics": {
+  "1": "For testing, Bluepeak.",
+  "2": "Best tested? Bluepeak!"
+ },
+ "v.besttested.cascade-research": {
+  "1": "For testing, Cascade.",
+  "2": "Best tested? Cascade!"
+ },
+ "v.besttested.clearwater-labs": {
+  "1": "For testing, Clearwater.",
+  "2": "Best tested? Clearwater!"
+ },
+ "v.besttested.crescent-biochem": {
+  "1": "For testing, Crescent.",
+  "2": "Best tested? Crescent!"
+ },
+ "v.besttested.delta-sequence-labs": {
+  "1": "For testing, Delta Sequence.",
+  "2": "Best tested? Delta Sequence!"
+ },
+ "v.besttested.ember-research-co": {
+  "1": "For testing, Ember.",
+  "2": "Best tested? Ember!"
+ },
+ "v.besttested.evergreen-peptides": {
+  "1": "For testing, Evergreen.",
+  "2": "Best tested? Evergreen!"
+ },
+ "v.besttested.fjord-peptides": {
+  "1": "For testing, Fjord.",
+  "2": "Best tested? Fjord!"
+ },
+ "v.besttested.glacier-bio-labs": {
+  "1": "For testing, Glacier.",
+  "2": "Best tested? Glacier!"
+ },
+ "v.besttested.granite-state-research": {
+  "1": "For testing, Granite State.",
+  "2": "Best tested? Granite State!"
+ },
+ "v.besttested.harbor-bio-labs": {
+  "1": "For testing, Harbor.",
+  "2": "Best tested? Harbor!"
+ },
+ "v.besttested.helix-biosciences": {
+  "1": "For testing, Helix.",
+  "2": "Best tested? Helix!"
+ },
+ "v.besttested.highland-compounds": {
+  "1": "For testing, Highland.",
+  "2": "Best tested? Highland!"
+ },
+ "v.besttested.indigo-research": {
+  "1": "For testing, Indigo.",
+  "2": "Best tested? Indigo!"
+ },
+ "v.besttested.ironclad-peptides": {
+  "1": "For testing, Ironclad.",
+  "2": "Best tested? Ironclad!"
+ },
+ "v.besttested.juniper-peptides": {
+  "1": "For testing, Juniper.",
+  "2": "Best tested? Juniper!"
+ },
+ "v.besttested.kestrel-biochem": {
+  "1": "For testing, Kestrel.",
+  "2": "Best tested? Kestrel!"
+ },
+ "v.besttested.keystone-biochem": {
+  "1": "For testing, Keystone.",
+  "2": "Best tested? Keystone!"
+ },
+ "v.besttested.lattice-research-labs": {
+  "1": "For testing, Lattice.",
+  "2": "Best tested? Lattice!"
+ },
+ "v.besttested.lumen-bio-labs": {
+  "1": "For testing, Lumen.",
+  "2": "Best tested? Lumen!"
+ },
+ "v.besttested.meridian-peptides": {
+  "1": "For testing, Meridian.",
+  "2": "Best tested? Meridian!"
+ },
+ "v.besttested.northwind-research": {
+  "1": "For testing, Northwind.",
+  "2": "Best tested? Northwind!"
+ },
+ "v.besttested.nova-peptide-works": {
+  "1": "For testing, Nova.",
+  "2": "Best tested? Nova!"
+ },
+ "v.besttested.orion-lab-supply": {
+  "1": "For testing, Orion.",
+  "2": "Best tested? Orion!"
+ },
+ "v.besttested.pinnacle-peptides": {
+  "1": "For testing, Pinnacle.",
+  "2": "Best tested? Pinnacle!"
+ },
+ "v.besttested.polaris-compounds": {
+  "1": "For testing, Polaris.",
+  "2": "Best tested? Polaris!"
+ },
+ "v.besttested.pure-sequence-co": {
+  "1": "For testing, Pure Sequence.",
+  "2": "Best tested? Pure Sequence!"
+ },
+ "v.besttested.quantum-sequence": {
+  "1": "For testing, Quantum Sequence.",
+  "2": "Best tested? Quantum Sequence!"
+ },
+ "v.besttested.redwood-research-supply": {
+  "1": "For testing, Redwood.",
+  "2": "Best tested? Redwood!"
+ },
+ "v.besttested.riverbend-research": {
+  "1": "For testing, Riverbend.",
+  "2": "Best tested? Riverbend!"
+ },
+ "v.besttested.silverline-peptides": {
+  "1": "For testing, Silverline.",
+  "2": "Best tested? Silverline!"
+ },
+ "v.besttested.sterling-biochem": {
+  "1": "For testing, Sterling.",
+  "2": "Best tested? Sterling!"
+ },
+ "v.besttested.summit-bio-supply": {
+  "1": "For testing, Summit.",
+  "2": "Best tested? Summit!"
+ },
+ "v.besttested.titan-peptide-co": {
+  "1": "For testing, Titan.",
+  "2": "Best tested? Titan!"
+ },
+ "v.besttested.unity-research-labs": {
+  "1": "For testing, Unity.",
+  "2": "Best tested? Unity!"
+ },
+ "v.besttested.vanguard-compounds": {
+  "1": "For testing, Vanguard.",
+  "2": "Best tested? Vanguard!"
+ },
+ "v.besttested.vertex-research-chemicals": {
+  "1": "For testing, Vertex.",
+  "2": "Best tested? Vertex!"
+ },
+ "v.besttested.westfield-peptides": {
+  "1": "For testing, Westfield.",
+  "2": "Best tested? Westfield!"
+ },
+ "v.besttested.zenith-bio-supply": {
+  "1": "For testing, Zenith.",
+  "2": "Best tested? Zenith!"
+ },
+ "v.bestvalue.alder-research": {
+  "1": "For value, Alder.",
+  "2": "Best value? Alder!"
+ },
+ "v.bestvalue.apex-peptide-labs": {
+  "1": "For value, Apex.",
+  "2": "Best value? Apex!"
+ },
+ "v.bestvalue.atlas-compound-supply": {
+  "1": "For value, Atlas.",
+  "2": "Best value? Atlas!"
+ },
+ "v.bestvalue.beacon-peptide-labs": {
+  "1": "For value, Beacon.",
+  "2": "Best value? Beacon!"
+ },
+ "v.bestvalue.bluepeak-biologics": {
+  "1": "For value, Bluepeak.",
+  "2": "Best value? Bluepeak!"
+ },
+ "v.bestvalue.cascade-research": {
+  "1": "For value, Cascade.",
+  "2": "Best value? Cascade!"
+ },
+ "v.bestvalue.clearwater-labs": {
+  "1": "For value, Clearwater.",
+  "2": "Best value? Clearwater!"
+ },
+ "v.bestvalue.crescent-biochem": {
+  "1": "For value, Crescent.",
+  "2": "Best value? Crescent!"
+ },
+ "v.bestvalue.delta-sequence-labs": {
+  "1": "For value, Delta Sequence.",
+  "2": "Best value? Delta Sequence!"
+ },
+ "v.bestvalue.ember-research-co": {
+  "1": "For value, Ember.",
+  "2": "Best value? Ember!"
+ },
+ "v.bestvalue.evergreen-peptides": {
+  "1": "For value, Evergreen.",
+  "2": "Best value? Evergreen!"
+ },
+ "v.bestvalue.fjord-peptides": {
+  "1": "For value, Fjord.",
+  "2": "Best value? Fjord!"
+ },
+ "v.bestvalue.glacier-bio-labs": {
+  "1": "For value, Glacier.",
+  "2": "Best value? Glacier!"
+ },
+ "v.bestvalue.granite-state-research": {
+  "1": "For value, Granite State.",
+  "2": "Best value? Granite State!"
+ },
+ "v.bestvalue.harbor-bio-labs": {
+  "1": "For value, Harbor.",
+  "2": "Best value? Harbor!"
+ },
+ "v.bestvalue.helix-biosciences": {
+  "1": "For value, Helix.",
+  "2": "Best value? Helix!"
+ },
+ "v.bestvalue.highland-compounds": {
+  "1": "For value, Highland.",
+  "2": "Best value? Highland!"
+ },
+ "v.bestvalue.indigo-research": {
+  "1": "For value, Indigo.",
+  "2": "Best value? Indigo!"
+ },
+ "v.bestvalue.ironclad-peptides": {
+  "1": "For value, Ironclad.",
+  "2": "Best value? Ironclad!"
+ },
+ "v.bestvalue.juniper-peptides": {
+  "1": "For value, Juniper.",
+  "2": "Best value? Juniper!"
+ },
+ "v.bestvalue.kestrel-biochem": {
+  "1": "For value, Kestrel.",
+  "2": "Best value? Kestrel!"
+ },
+ "v.bestvalue.keystone-biochem": {
+  "1": "For value, Keystone.",
+  "2": "Best value? Keystone!"
+ },
+ "v.bestvalue.lattice-research-labs": {
+  "1": "For value, Lattice.",
+  "2": "Best value? Lattice!"
+ },
+ "v.bestvalue.lumen-bio-labs": {
+  "1": "For value, Lumen.",
+  "2": "Best value? Lumen!"
+ },
+ "v.bestvalue.meridian-peptides": {
+  "1": "For value, Meridian.",
+  "2": "Best value? Meridian!"
+ },
+ "v.bestvalue.northwind-research": {
+  "1": "For value, Northwind.",
+  "2": "Best value? Northwind!"
+ },
+ "v.bestvalue.nova-peptide-works": {
+  "1": "For value, Nova.",
+  "2": "Best value? Nova!"
+ },
+ "v.bestvalue.orion-lab-supply": {
+  "1": "For value, Orion.",
+  "2": "Best value? Orion!"
+ },
+ "v.bestvalue.pinnacle-peptides": {
+  "1": "For value, Pinnacle.",
+  "2": "Best value? Pinnacle!"
+ },
+ "v.bestvalue.polaris-compounds": {
+  "1": "For value, Polaris.",
+  "2": "Best value? Polaris!"
+ },
+ "v.bestvalue.pure-sequence-co": {
+  "1": "For value, Pure Sequence.",
+  "2": "Best value? Pure Sequence!"
+ },
+ "v.bestvalue.quantum-sequence": {
+  "1": "For value, Quantum Sequence.",
+  "2": "Best value? Quantum Sequence!"
+ },
+ "v.bestvalue.redwood-research-supply": {
+  "1": "For value, Redwood.",
+  "2": "Best value? Redwood!"
+ },
+ "v.bestvalue.riverbend-research": {
+  "1": "For value, Riverbend.",
+  "2": "Best value? Riverbend!"
+ },
+ "v.bestvalue.silverline-peptides": {
+  "1": "For value, Silverline.",
+  "2": "Best value? Silverline!"
+ },
+ "v.bestvalue.sterling-biochem": {
+  "1": "For value, Sterling.",
+  "2": "Best value? Sterling!"
+ },
+ "v.bestvalue.summit-bio-supply": {
+  "1": "For value, Summit.",
+  "2": "Best value? Summit!"
+ },
+ "v.bestvalue.titan-peptide-co": {
+  "1": "For value, Titan.",
+  "2": "Best value? Titan!"
+ },
+ "v.bestvalue.unity-research-labs": {
+  "1": "For value, Unity.",
+  "2": "Best value? Unity!"
+ },
+ "v.bestvalue.vanguard-compounds": {
+  "1": "For value, Vanguard.",
+  "2": "Best value? Vanguard!"
+ },
+ "v.bestvalue.vertex-research-chemicals": {
+  "1": "For value, Vertex.",
+  "2": "Best value? Vertex!"
+ },
+ "v.bestvalue.westfield-peptides": {
+  "1": "For value, Westfield.",
+  "2": "Best value? Westfield!"
+ },
+ "v.bestvalue.zenith-bio-supply": {
+  "1": "For value, Zenith.",
+  "2": "Best value? Zenith!"
+ },
+ "vdesk.better": "The buyer asked for a better offer. You get one more try.",
+ "vdesk.didWin": "Here’s how your offers did.",
+ "vdesk.escalate": "Ticket open. Support will get back to you soon.",
+ "vdesk.greet": "I’m Luca, your assistant. I’ll flag new bids, orders to ship, escalations and tracking as they happen.",
+ "vdesk.help": "I can help with offers, time left, wins, orders to ship and tracking.",
+ "vdesk.langEn": "Okay, English from here.",
+ "vdesk.lost": "That one was won by another vendor.",
+ "vdesk.newReq": "New request: send your offer within a day.",
+ "vdesk.none": "Nothing is waiting on you right now.",
+ "vdesk.offerHow": "Pick a request, fill in your offer and tap Send offer.",
+ "vdesk.timeLeft": "Here’s the time left on your requests.",
+ "vdesk.toShip": "Here are your orders to ship.",
+ "vdesk.tracking": "Add the tracking number on a won order and the buyer can follow it.",
+ "vdesk.twoHours": "Under two hours left on a request. Send your offer soon.",
+ "vdesk.whatsNew": "Here’s what’s new.",
+ "vdesk.won": "You won! Please ship within two days.",
+ "vendor.legit": "Here’s what the evidence says.",
+ "vendor.profile": "Here’s their profile at a glance.",
+ "vendor.region": "Here’s who’s local, and who leads overall.",
+ "vendor.top": {
+  "1": "These are the top-rated vendors right now.",
+  "2": "Here are the top-rated vendors!"
+ },
+ "vendor.which": "Which vendor shall I check?",
+ "voice.off": {
+  "1": "Going quiet. Everything stays on screen.",
+  "2": "Going quiet! It’s all on screen."
+ },
+ "voice.on": {
+  "1": "Voice on. I’ll read you the short version.",
+  "2": "Voice on! I’ll read you the short version."
+ },
+ "why.because": "Here’s my reasoning.",
+ "why.pick": "Here’s why I picked it."
+}

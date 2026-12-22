@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Luca 1 · Concierge · character sheet</title>
+<link rel="icon" href="../../shared/img/staging/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 14px/1.5 Inter, system-ui, sans-serif; color: #232323; background: #F6F5F2; }
+  header { padding: 28px 40px 6px; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -.02em; text-transform: uppercase; }
+  header p { margin: 0; color: #6b6b6b; }
+  .notice { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 99px; background: #fff; border: 1px solid #e4e2dc; font-size: 12px; color: #6b6b6b; }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; padding: 18px 40px; align-items: flex-end; }
+  .cell { background: #fff; border: 1px solid #E7E5DF; border-radius: 18px; padding: 14px 14px 8px; text-align: center; }
+  .cell.dark { background: #0E0F12; border-color: #222; color: #ddd; }
+  .cell svg { display: block; overflow: visible; }
+  .cell small { display: block; margin-top: 6px; color: #8a8a8a; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; }
+  footer { padding: 18px 40px 40px; color: #8a8a8a; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Luca · Concierge</h1>
+  <p>Character sheet: front poses, moods, the walk cycle frame by frame, and small sizes.</p>
+  <span class="notice">Concept preview for The Grey · demo data · no orders taken</span>
+</header>
+<div class="row" id="poses"></div>
+<div class="row" id="moods"></div>
+<div class="row" id="walk"></div>
+<div class="row" id="small"></div>
+<footer>For laboratory research use only. Not for human or veterinary use, and not for diagnostic or therapeutic use. Products listed have not been approved by the FDA. Each COA covers one lot.</footer>
+<script src="luca-1-art.js"></script>
+<script src="luca-1-engine.js"></script>
+<script>
+(function () {
+  var A = window.LucaOneArt, E = window.LucaOneEngine, n = 0;
+  function cell(row, label, h, setup, dark) {
+    var c = document.createElement('div'); c.className = 'cell' + (dark ? ' dark' : '');
+    c.innerHTML = A.svg('sh' + (n++) + '-');
+    var s = c.querySelector('svg'); s.style.height = h + 'px'; s.style.width = (h * 200 / 320) + 'px';
+    c.insertAdjacentHTML('beforeend', '<small>' + label + '</small>');
+    document.getElementById(row).appendChild(c);
+    E.preview(s, setup);
+  }
+  var q = new URLSearchParams(location.search), H = +(q.get('h') || 230), WH = +(q.get('wh') || 170);
+  cell('poses', 'Front · idle', H, function (a) {});
+  cell('poses', 'Front · talk', H, function (a) { a.talk(9); });
+  cell('poses', 'Wave', H, function (a) { a.gesture('wave', { dur: 99 }); });
+  cell('poses', 'Point up', H, function (a) { a.gesture('pointUp'); });
+  cell('poses', 'Point at card', H, function (a) { a.gesture('point', { dx: -1, dy: .7 }); });
+  cell('poses', 'Thinking', H, function (a) { a.mood('thinking'); });
+  cell('poses', 'Side · stand', H, function (a) { a.turnTo = 1; a.turnT = 1; });
+  cell('poses', 'Carried', H, function (a) { a.carry(0, 0); a.mood('happy', 9); }, true);
+  ['happy', 'excited', 'proud', 'concerned', 'apologetic', 'firm', 'neutral'].forEach(function (m) {
+    cell('moods', m, 170, function (a) { a.mood(m, 99); if (m === 'excited') a.gesture('cheer', { dur: 99 }); });
+  });
+  for (var i = 0; i < 8; i++) (function (i) {
+    cell('walk', 'Walk ' + (i / 8).toFixed(3), WH, function (a) { a.__walk = [i / 8, 150]; });
+  })(i);
+  for (var j = 0; j < 4; j++) (function (j) {
+    cell('walk', 'Run ' + (j / 4).toFixed(2), WH, function (a) { a.__walk = [j / 4, 900]; });
+  })(j);
+  cell('small', '56px', 56, function (a) {});
+  cell('small', '56px side', 56, function (a) { a.__walk = [.25, 150]; });
+  cell('small', '96px', 96, function (a) { a.mood('happy', 9); });
+  cell('small', '96px dark', 96, function (a) {}, true);
+  cell('small', '150px · bag full', 150, function (a) { a.setBag(6); });
+  cell('small', '150px · bag 2', 150, function (a) { a.setBag(2); a.__walk = [.6, 150]; });
+  // walk frames are rendered after the settle ticks
+  document.querySelectorAll('.cell svg').forEach(function () {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Luca 2 · Scout · stage</title>
+<link rel="icon" href="../../shared/img/staging/favicon.svg">
+<link rel="stylesheet" href="luca-2.css">
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  .l2-stage .l2-fig { position: absolute; }
+  .l2-stage .l2-trail { position: absolute; }
+  .st-note { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); font: 500 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .04em; color: #5B6461; background: rgba(255,255,255,.72); border: 1px solid rgba(0,0,0,.06); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  body.qa-light { background: #F6F5F2; } body.qa-dark { background: #0A0A0B; }
+  .st-cell { position: absolute; font: 600 11px Inter, system-ui, sans-serif; color: #6B7471; text-align: center; }
+  .st-cell span { position: absolute; left: 0; right: 0; bottom: -2px; }
+  .st-cell .l2-fig { position: absolute; left: 0; top: 0; transform: none !important; }
+</style>
+</head>
+<body class="l2-stage">
+<div class="l2-trail" aria-hidden="true"></div>
+<div class="l2-fig" role="img" aria-label="Luca, The Grey's scout, walking and flying on his hover-board"></div>
+<script src="luca-2-rig.js"></script>
+<script>
+/* Stand-alone stage for the cover page iframe: transparent, character only. He walks in from the side in profile,
+   waves, looks around, hops on his board and kickflips across, scans, barrel-rolls, steps off and strolls back,
+   gives a thumbs-up, backflips and swoops out, then loops.
+   ?walk=1  walk preview: he walks back and forth across the stage in profile (turns at each end, pauses, waves).
+   QA helpers (not needed by the cover): ?bg=light|dark, ?sheet=1 (contact sheet of poses), ?sheet=walk (8 frames of
+   the walk cycle), ?still=<pose>&size=<px>. */
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (q.get('bg')) document.body.classList.add('qa-' + q.get('bg'));
+  if (window.top === window && !q.get('sheet') && !q.get('still')) {   // opened on its own: say what this is
+    var n = document.createElement('div'); n.className = 'st-note'; n.textContent = 'Concept preview for The Grey · demo data · no orders taken';
+    document.body.appendChild(n);
+  }
+  var fig = document.querySelector('.l2-fig');
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  /* ---------- QA: contact sheet ---------- */
+  if (q.get('sheet')) {
+    fig.remove();
+    var size = +(q.get('size') || 200);
+    var cells = (q.get('sheet') === '1' ? 'front,side,sideL,walk:0.1,walk:0.35,walkL:0.6,stand,sit,drag,scan,point,wave,cheer,thumbs,think,kickflip' :
+      q.get('sheet') === 'walk' ? 'walk:0,walk:0.125,walk:0.25,walk:0.375,walk:0.5,walk:0.625,walk:0.75,walk:0.875' : q.get('sheet')).split(',');
+    var moods = q.get('moods') ? q.get('moods').split(',') : null;
+    if (moods) cells = moods.map(function (m) { return 'mood:' + m; });
+    var cols = Math.max(1, Math.floor(innerWidth / (size * 0.95)));
+    var rigs = [];
+    cells.forEach(function (c, i) {
+      var cell = document.createElement('div'); cell.className = 'st-cell';
+      var w = size * 240 / 270; cell.style.cssText = 'left:' + ((i % cols) * size * 0.95 + 6) + 'px;top:' + (Math.floor(i / cols) * (size + 24) + 6) + 'px;width:' + w + 'px;height:' + (size + 18) + 'px';
+      var f = document.createElement('div'); f.className = 'l2-fig'; f.style.width = w + 'px'; f.style.height = size + 'px';
+      cell.appendChild(f); var lab = document.createElement('span'); lab.textContent = c; cell.appendChild(lab);
+      document.body.appendChild(cell);
+      var r = Luca2Rig.create(f, { prefix: 'qa' + i, reduced: reduced });
+      var k = c.split(':');
+      if (k[0] === 'mood') { r.mood(k[1], 1e9); }
+      else if (k[0] === 'walk' || k[0] === 'walkL') { r.pose('walk').face(k[0] === 'walkL' ? -1 : 1); r.gait.phase = +k[1]; r.gait.amp = 1; r.__walk = true; }
+      else if (c === 'stand') { r.pose('stand').face(1); }
+      else if (c === 'side' || c === 'sideL') { r.pose('side').face(c === 'sideL' ? -1 : 1).set({ speed: 0.9, vx: c === 'sideL' ? -0.8 : 0.8, lean: c === 'sideL' ? -14 : 14, glow: 1 }); }
+      else if (c === 'sit') r.pose('sit');
+      else if (c === 'drag') { r.hold('drag').set({ swing: 0.3, lean: -8 }); }
+      else if (c === 'scan') r.hold('scan');
+      else if (c === 'catch') r.hold('catch');
+      else if (c === 'point') r.point(220, 40);
+      else if (c === 'pointL') r.point(-220, -20);
+      else if (c === 'kickflip') { r.pose('side').face(1).set({ speed: 0.9, vx: 0.8, lean: 10 }); r.__g = 'kickflip'; }
+      else if (/wave|cheer|thumbs|think|scratch|shrug|backflip/.test(c)) r.__g = c;
+      rigs.push(r);
+    });
+    var t0 = performance.now(), last = t0, at = +(q.get('at') || 0.45);
+    rigs.forEach(function (r) { if (r.__g) r.gesture(r.__g); });
+    (function loop(now) {
+      var dt = now - last; last = now;
+      rigs.forEach(function (r) {
+        if (r.__walk) r.gait.amp = 1;
+        // freeze gestures at a chosen moment of their timeline so the sheet is deterministic
+        if (r.g && r.__g) { var d = r.g.dur; if ((r.t - r.g.t0) / d >= at) { r.g.t0 = r.t - at * d; } }
+        r.tick(dt / 1000);
+      });
+      requestAnimationFrame(loop);
+    })(t0);
+    window.__qa = rigs;
+    return;
+  }
+
+  /* ---------- the show ---------- */
+  var trail = new Luca2Rig.Trail(document.querySelector('.l2-trail'));
+  var rig = Luca2Rig.create(fig, { prefix: 'st', reduced: reduced });
+  var Hfn = function () { return +(q.get('size') || Math.max(64, Math.min(250, innerHeight * 0.62, innerWidth * 0.5))); };
+  var fly = new Luca2Rig.Flyer(rig, fig, { height: Hfn(), reduced: reduced, onTrail: function (x, y, k, s) { trail.emit(x, y, k, s); } });
+  var G = function () { return innerHeight - Math.max(10, innerHeight * 0.06); };
+  addEventListener('resize', function () { fly.setHeight(Hfn()); });
+  addEventListener('pointermove', function (e) { var b = fly.box(); rig.lookAt(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height * 0.33)); });
+
+  var last = performance.now();
+  (function loop(now) { var dt = now - last; last = now; fly.frame(dt); rig.tick(dt / 1000); requestAnimationFrame(loop); })(last);
+
+  if (q.get('still')) {
+    var st = q.get('still'); fly.place(innerWidth / 2, G(), st === 'sit' ? 'sit' : 'front');
+    if (q.get('mood')) rig.mood(q.get('mood'), 1e9);
+    if (st === 'side') { fly.rest('side', +(q.get('face') || 1)); rig.set({ speed: 0.9, vx: 0.8, glow: 1 }); }
+    else if (st === 'drag') rig.hold('drag'); else if (st === 'scan') rig.hold('scan'); else if (st === 'point') rig.point(240, -30);
+    else if (st !== 'front' && st !== 'sit') rig.gesture(st);
+    return;
+  }
+
+  function W() { return innerWidth; }
+  // ?walk=1: the walk on its own, back and forth in profile
+  async function walkShow() {
+    var w = W();
+    fly.place(-fly.W * 0.55, G(), 'walk');
+    for (;;) {
+      w = W();
+      await fly.walkTo(w * 0.78, G(), { land: 'stand' });
+      await sleep(500); rig.gesture('lookaround'); await sleep(1900);
+      await fly.walkTo(w * 0.24, G(), { land: 'front' });
+      rig.gesture('wave'); rig.mood('happy', 2200); await sleep(2000);
+      await fly.walkTo(w * 0.62, G(), { land: 'stand' }); await sleep(700);
+      rig.gesture('nod'); await sleep(700);
+      await fly.walkTo(w * 0.36, G(), { land: 'stand' }); await sleep(600);
+    }
+  }
+  async function show() {
+    var w = W(), h = innerHeight;
+    if (q.get('walk')) return walkShow();
+    fly.place(-fly.W * 0.55, G(), reduced ? 'front' : 'walk');
+    if (reduced) {                                        // calm version: gentle slides and fades, no tricks
+      await fly.walkTo(w * 0.5, G(), { land: 'front' });
+      for (;;) {
+        await fly.flyTo(w * 0.5, G(), { land: 'front' }); rig.gesture('wave'); rig.mood('happy', 2200); await sleep(2600);
+        rig.gesture('lookaround'); await sleep(2600);
+        await fly.flyTo(w * 0.3, G(), { land: 'front' }); rig.gesture('thumbs'); await sleep(2600);
+        await fly.flyTo(w * 0.7, G(), { land: 'front' }); rig.hold('scan'); await sleep(2000); rig.hold(null); await sleep(1600);
+        w = W();
+      }
+    }
+    var firstLap = true;
+    for (;;) {
+      w = W(); h = innerHeight;
+      if (firstLap) await fly.walkTo(w * 0.3, G(), { land: 'front' });           // walks in from the side, hops on his board
+      else await fly.flyTo(w * 0.3, G(), { land: 'front', lift: h * 0.2 });
+      firstLap = false;
+      rig.gesture('wave'); rig.mood('happy', 2400); await sleep(1900);
+      rig.gesture('lookaround'); await sleep(2100);
+      await fly.flyTo(w * 0.72, G() - h * 0.1, { land: 'front', trick: 'kickflip', lift: h * 0.22, dur: 1300 });
+      rig.gesture('cheer'); await sleep(1400);
+      rig.hold('scan'); await sleep(1700); rig.hold(null); await sleep(400);
+      await fly.flyTo(w * 0.5, G(), { land: 'stand', trick: 'roll', lift: h * 0.14, dur: 1150, walkIn: w * 0.14 });   // lands, steps off, walks
+      rig.gesture('thumbs'); await sleep(1500);
+      await fly.walkTo(w * 0.36, G(), { land: 'front' });
+      rig.gesture('backflip'); await sleep(1300);
+      rig.gesture('think'); rig.mood('thinking', 1800); await sleep(2000);
+      await fly.flyTo(w + fly.W * 0.8, G() - h * 0.3, { lift: h * 0.1, dur: 1100 });
+      fly.place(-fly.W * 0.8, G() - h * 0.28, 'front');
+      await sleep(500);
+    }
+  }
+  show();
+})();
+</script>
+</body>
+</html>

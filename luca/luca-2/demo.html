@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Luca 2 · Scout · test page — The Grey concept</title>
+<link rel="icon" href="../../shared/img/staging/favicon.svg">
+<style>
+  :root { --bg: #F6F5F2; --ink: #232323; --muted: #6E6E6A; --line: rgba(35,35,35,.1); --card: #fff; --mint: #1FA97C; }
+  html.dark { --bg: #0A0A0B; --ink: #E9ECEB; --muted: #8D9592; --line: rgba(255,255,255,.09); --card: #131416; --mint: #5EF2C4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 Inter, system-ui, sans-serif; }
+  a { color: inherit; }
+  .ribbon { padding: 7px 16px; text-align: center; font-size: 12px; letter-spacing: .02em; color: var(--muted); border-bottom: 1px solid var(--line); }
+  header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 22px; padding: 14px 32px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 600; letter-spacing: .02em; font-size: 20px; white-space: nowrap; }
+  nav { display: flex; gap: 18px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  nav a { text-decoration: none; } nav a:hover { color: var(--ink); }
+  .search { flex: 1; max-width: 340px; margin-left: auto; }
+  .search input { width: 100%; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+  .hbtn { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 13px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+  .hbtn b { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 6px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 11px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 36px 32px 140px; }
+  h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing: -.03em; text-transform: uppercase; margin: 10px 0 14px; }
+  .lede { max-width: 680px; color: var(--muted); font-size: 17px; }
+  .ask { margin: 26px 0 8px; padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); max-width: 760px; }
+  .ask h2 { margin: 0 0 4px; font-size: 16px; } .ask p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .ask button { margin: 0 6px 6px 0; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 13px Inter, sans-serif; cursor: pointer; }
+  .ask button:hover { border-color: var(--mint); }
+  section { margin-top: 56px; }
+  section > h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 16px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .card { position: relative; padding: 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+  .card h3 { margin: 0 0 4px; font-size: 16px; } .card small { color: var(--muted); }
+  .score { position: absolute; right: 16px; top: 16px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--mint); font-weight: 700; font-size: 14px; }
+  .meta { display: flex; gap: 14px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .signals { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .signals .card b { display: block; font-size: 28px; letter-spacing: -.02em; }
+  .tile { cursor: grab; } .tile .cat { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mint); font-weight: 600; }
+  .rows { border-radius: 18px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+  .row { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr auto; gap: 12px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--line); font-size: 14px; }
+  .row:first-child { border-top: 0; } .row .v { font-weight: 600; } .row .n { font-variant-numeric: tabular-nums; }
+  .row button { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 12px Inter, sans-serif; cursor: pointer; }
+  .heat { display: grid; gap: 8px; }
+  .heat div { display: grid; grid-template-columns: 140px 1fr 40px; gap: 10px; align-items: center; font-size: 13px; }
+  .heat i { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--mint), color-mix(in srgb, var(--mint) 30%, transparent)); }
+  .board { min-height: 120px; }
+  .bid { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 10px; align-items: center; }
+  .bid .acts { display: flex; gap: 6px; } .bid button { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 12px Inter, sans-serif; cursor: pointer; }
+  .bid button.go { background: var(--ink); color: var(--bg); }
+  .empty { color: var(--muted); font-size: 14px; padding: 18px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 32px 130px; color: var(--muted); font-size: 12.5px; max-width: 1180px; margin: 0 auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 92vw); z-index: 7000; background: var(--card); border-left: 1px solid var(--line); box-shadow: -30px 0 60px -30px rgba(0,0,0,.3); transform: translateX(105%); transition: transform .3s ease; padding: 22px; overflow: auto; }
+  .drawer.open { transform: none; } .drawer h3 { margin: 0 0 14px; } .drawer .x { float: right; border: 0; background: none; font-size: 22px; color: var(--ink); cursor: pointer; }
+  .drawer li { margin: 6px 0; }
+  .gate { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: rgba(10, 14, 13, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .gate-box { width: min(420px, 90vw); padding: 26px; border-radius: 20px; background: var(--card); color: var(--ink); box-shadow: 0 30px 80px -30px rgba(0,0,0,.5); }
+  .gate-box h3 { margin: 0 0 8px; }
+  .grey-toast { position: fixed; left: 50%; top: 16px; z-index: 9500; transform: translate(-50%, -20px); opacity: 0; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 13px; transition: all .3s; }
+  .grey-toast.is-in { transform: translate(-50%, 0); opacity: 1; }
+  @media (max-width: 760px) {
+    header { padding: 10px 14px; gap: 10px; flex-wrap: wrap; } nav { display: none; } .search { order: 3; max-width: none; flex-basis: 100%; }
+    main { padding: 24px 16px 140px; } .row { grid-template-columns: 1fr 1fr; } .bid { grid-template-columns: 1fr 1fr; }
+    .hbtn { height: 36px; padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="ribbon">Concept preview for The Grey · demo data · no orders taken</div>
+<header>
+  <a class="brand" href="#/home" data-luca="nav:home">THE GREY</a>
+  <nav>
+    <a href="#/vendors" data-luca="nav:vendors">Vendors</a><a href="#/compounds" data-luca="nav:compounds">Compounds</a>
+    <a href="#/bidding" data-luca="nav:bidding">Bidding</a><a href="#/intelligence" data-luca="nav:intelligence">Intelligence</a>
+  </nav>
+  <div class="search"><input data-luca="search" type="search" placeholder="Search compounds & vendors…" aria-label="Search compounds and vendors"></div>
+  <button class="hbtn" type="button" data-luca="bidlist" id="bl-btn">Bid List<b id="bl-n">0</b></button>
+  <button class="hbtn" type="button" data-luca="cart" id="cart-btn">Cart<b id="cart-n">0</b></button>
+</header>
+<main>
+  <p style="margin:0;color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase">Luca option 2 · test page</p>
+  <h1>Meet Scout.</h1>
+  <p class="lede">He walks and he flies: short hops along the floor on foot, long trips on his board. Drag him onto any card below and he scans it and reports. Drag a compound or a listing onto him to add it to your Bid List. Or ask him for a tour.</p>
+  <div class="ask">
+    <h2>Ask Luca</h2><p>Your personal shopper for vendors, prices and lab reports.</p>
+    <button type="button" data-luca-ask="Who has the best testing for Retatrutide?">Best-tested Retatrutide</button>
+    <button type="button" data-luca-ask="Cheapest BPC-157 10mg in stock">Cheapest BPC-157</button>
+    <button type="button" data-luca-ask="Build me a Bid List with Retatrutide and BPC-157">Build a Bid List</button>
+    <button type="button" id="tour-btn">Give me a tour</button>
+  </div>
+
+  <section id="signals"><h2>Market signals</h2><div class="signals" data-luca="signals" id="sig"></div></section>
+  <section id="vendors"><h2>Top vendors</h2><div class="grid" data-luca="rankings" id="vend"></div></section>
+  <section id="compounds"><h2>Compounds</h2><div class="grid" id="comp"></div></section>
+  <section id="listings"><h2>Retatrutide · every offer</h2><div class="rows" id="rows"></div></section>
+  <section id="heat"><h2>Buyer activity · illustrative</h2><div class="card heat" data-luca="heatmap" id="heatmap"></div></section>
+  <section id="bidding"><h2>Live bids</h2><div class="card board" data-luca="bidboard" id="board"><p class="empty">No bids yet. Add two compounds to your Bid List and send it out.</p></div></section>
+</main>
+<footer>For laboratory research use only. Not for human or veterinary use, and not for diagnostic or therapeutic use. Products listed have not been approved by the FDA. Each COA covers one lot. Demo vendors are not real.</footer>
+
+<aside class="drawer" id="bl-drawer" aria-label="Bid List"><button class="x" type="button" data-close>×</button><h3>Bid List</h3><div id="bl-body"></div></aside>
+<aside class="drawer" id="cart-drawer" aria-label="Cart"><button class="x" type="button" data-close>×</button><h3>Cart</h3><div id="cart-body"></div></aside>
+
+<script src="../../shared/grey-data.js"></script>
+<script src="../../shared/grey-core.js"></script>
+<script>
+/* A tiny GreyPage stub for testing Luca 2 on his own. ?option=b switches to the dark (Obsidian) variant. */
+(function () {
+  var q = new URLSearchParams(location.search), opt = q.get('option') || 'a', G = window.Grey, f = G.fmt, $ = function (s) { return document.querySelector(s); };
+  if (opt === 'b') document.documentElement.classList.add('dark');
+  var vs = G.rankedVendors('score').slice(0, 6);
+  $('#sig').innerHTML = G.data.signals.map(function (s) { return '<div class="card"><small>' + f.esc(s.label) + '</small><b>' + (s.dir === 'up' ? '+' : '−') + s.value + '%</b><small>' + f.esc(s.sub) + '</small></div>'; }).join('');
+  $('#vend').innerHTML = vs.map(function (v, i) { return '<article class="card" data-luca="vendor:' + v.slug + '"><h3>' + f.esc(v.name) + '</h3><small>' + f.esc(v.region) + ' · since ' + v.member_since + '</small><div class="score"' + (i === 0 ? ' data-luca="score:' + v.slug + '"' : '') + '>' + f.score(v.grey_score) + '</div><div class="meta"><span>' + v.listing_count + ' listings</span><span>' + v.coa_verified + ' COAs</span><span>' + f.esc(v.avg_shipping) + '</span></div></article>'; }).join('');
+  $('#comp').innerHTML = G.compounds().slice(0, 8).map(function (c) { return '<article class="card tile" data-luca="compound:' + c.slug + '"><span class="cat">' + f.esc(c.category) + '</span><h3>' + f.esc(c.name) + '</h3><small>' + c.vendor_count + ' vendors · from ' + f.mg(c.min_price_mg) + '</small></article>'; }).join('');
+  $('#rows').innerHTML = G.listings({ compound: 'Retatrutide', inStock: true, sort: 'price' }).slice(0, 6).map(function (l) { return '<div class="row" data-luca="listing:' + f.esc(l.id) + '"><span class="v">' + f.esc(l.vendor) + '</span><span>' + l.size + '</span><span class="n">' + f.usd(l.price_vial) + '</span><span class="n">' + f.mg(l.price_mg) + '</span><button type="button" data-add="' + f.esc(l.id) + '">Add to Bid List</button></div>'; }).join('');
+  $('#heatmap').innerHTML = G.data.heat.slice(0, 8).map(function (h) { return '<div><span>' + f.esc(h.country) + '</span><i style="width:' + Math.round(20 + h.activity * 80) + '%"></i><span>' + h.bids_won + '</span></div>'; }).join('');
+
+  function counts() { $('#bl-n').textContent = G.bidList.count(); $('#cart-n').textContent = G.cart.count(); }
+  function renderBL() {
+    var it = G.bidList.items(), m = G.bidList.match();
+    $('#bl-body').innerHTML = it.length ? '<ul>' + it.map(function (i) { return '<li>' + i.qty + ' × ' + f.esc(i.compound) + ' ' + i.size + '</li>'; }).join('') + '</ul><p>' + m.vendors.length + ' vendors stock all of it.</p>' + (m.vendors.length ? '<button class="hbtn" type="button" id="send">Send to ' + Math.min(5, m.vendors.length) + ' vendors</button>' : '') + ' <button class="hbtn" type="button" id="clear">Clear</button>' : '<p class="empty">Empty. Drag a compound onto Luca.</p>';
+  }
+  function renderCart() { var it = G.cart.items(); $('#cart-body').innerHTML = it.length ? '<ul>' + it.map(function (i) { return '<li>' + i.qty + ' × ' + f.esc(i.listing.compound) + ' ' + i.listing.size + ' · ' + f.esc(i.vendor.name) + '</li>'; }).join('') + '</ul>' : '<p class="empty">Your cart is empty.</p>'; }
+  function renderBoard() {
+    var r = G.bids.latest(); if (!r) return;
+    $('#board').innerHTML = '<p style="margin:0 0 10px"><b>' + r.id + '</b> · ' + r.items.map(function (i) { return f.esc(i.compound) + ' ' + i.size; }).join(', ') + ' · ' + r.status + '</p>' +
+      (r.bids.length ? r.bids.map(function (b) { return '<div class="bid card" data-luca="bid:' + f.esc(b.id) + '" style="margin-top:8px"><span><b>' + f.esc(b.vendorName) + '</b>' + (b.revised ? ' · revised' : '') + '</span><span>' + f.usd(b.total) + '</span><span>' + b.status + '</span><span class="acts"' + (b.status === 'open' ? ' data-luca-avoid' : '') + '>' + (b.status === 'open' ? '<button type="button" data-decline="' + f.esc(b.id) + '">Decline</button><button class="go" type="button" data-accept="' + f.esc(b.id) + '">Accept</button>' : '') + '</span></div>'; }).join('') : '<p class="empty">Waiting for bids…</p>') +
+      (r.order ? '<p>Order <b>' + r.order.id + '</b> · tracking ' + r.order.tracking + '</p>' : '');
+    layout();
+  }
+  counts(); renderBL(); renderCart(); renderBoard();
+  ['bidlist:change', 'cart:change'].forEach(function (e) { G.on(e, function () { counts(); renderBL(); renderCart(); }); });
+  ['bid:request', 'bid:new', 'bid:revised', 'bid:accepted', 'bid:declined'].forEach(function (e) { G.on(e, renderBoard); });
+  // C1: an open drawer is a no-go zone for Luca (data-luca-avoid), and the page says so with 'grey:layout'
+  function layout() { try { window.dispatchEvent(new Event('grey:layout')); } catch (e) { /* old browsers */ } }
+  function drawer(id, on) {
+    document.querySelectorAll('.drawer').forEach(function (d) {
+      var open = d.id === id ? (on == null ? !d.classList.contains('open') : on) : false;
+      d.classList.toggle('open', open);
+      if (open) d.setAttribute('data-luca-avoid', ''); else d.removeAttribute('data-luca-avoid');
+    });
+    layout(); setTimeout(layout, 340);
+  }
+  // toasts are no-go zones too
+  new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && n.classList.contains('grey-toast')) { n.setAttribute('data-luca-avoid', ''); layout(); setTimeout(layout, 3200); } }); }); }).observe(document.body, { childList: true });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest('#bl-btn')) drawer('bl-drawer'); else if (t.closest('#cart-btn')) drawer('cart-drawer');
+    else if (t.closest('[data-close]')) drawer(null);
+    else if (t.id === 'send') { var r = G.bids.create(null, { max: 5 }); if (r.ok) { drawer(null); GreyPage.go('bidding'); } }
+    else if (t.id === 'clear') G.bidList.clear();
+    else if (t.dataset.add) { var l = G.listing(t.dataset.add); G.bidList.add({ compound: l.compound, size: l.size, qty: l.moq_n || 1 }); G.toast(l.compound + ' added to your Bid List'); }
+    else if (t.dataset.accept) G.bids.accept(t.dataset.accept);
+    else if (t.dataset.decline) G.bids.decline(t.dataset.decline);
+    else if (t.id === 'tour-btn') { if (window.Luca && Luca.tour) Luca.tour(); }
+  });
+  var SECTION = { home: 'body', vendors: '#vendors', compounds: '#compounds', bidding: '#bidding', intelligence: '#signals', bid: '#bidding' };
+  window.GreyPage = {
+    option: opt, name: opt === 'b' ? 'Obsidian' : 'Elevated', route: 'home', params: {},
+    go: function (route, params) { location.hash = this.href(route, params); },
+    href: function (route, params) { params = params || {}; return '#/' + route + (params.slug ? '/' + params.slug : params.id ? '/' + params.id : ''); },
+    target: function (key) {
+      var d = key === 'bidlist' ? document.getElementById('bl-drawer') : key === 'cart' ? document.getElementById('cart-drawer') : null;
+      if (d && d.classList.contains('open')) return d;          // an open drawer is the answer for its own key
+      return document.querySelector('[data-luca="' + key + '"]');
+    },
+    openBidList: function () { drawer('bl-drawer', true); }, openCart: function () { drawer('cart-drawer', true); },
+    filter: function (p) { G.toast('Filter: ' + Object.keys(p || {}).map(function (k) { return k + ' ' + p[k]; }).join(', ')); }
+  };
+  function route() {
+    var h = (location.hash || '#/home').slice(2).split('/'), r = h[0] || 'home';
+    GreyPage.route = r; GreyPage.params = h[1] ? { slug: h[1] } : {};
+    var s = document.querySelector(SECTION[r] || 'body'); if (s && r !== 'home') s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    G.emit('page:change', { route: r, params: GreyPage.params });
+  }
+  addEventListener('hashchange', route); route();
+
+  // ?gate=1: a stand-in for Option C's research-use gate (C3): html[data-gate=open] while it is up, then 'grey:gate'
+  if (q.get('gate') === '1') {
+    var g = document.createElement('div');
+    g.className = 'gate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', 'Research use only'); g.setAttribute('data-luca-avoid', '');
+    g.innerHTML = '<div class="gate-box"><h3>Research use only</h3><p>Test gate: Luca stays hidden and quiet until you enter, then walks in and says hello.</p><button class="hbtn" type="button" id="gate-go">Enter</button></div>';
+    document.documentElement.setAttribute('data-gate', 'open'); document.body.appendChild(g);
+    g.querySelector('#gate-go').addEventListener('click', function () {
+      g.remove(); document.documentElement.removeAttribute('data-gate');
+      G.emit('gate:accepted'); window.dispatchEvent(new CustomEvent('grey:gate', { detail: { open: false } })); layout();
+    });
+  }
+})();
+</script>
+<!-- the shared stack, in the loader's order (round 2b): brain, voice bank, voice, agent, tours, director, then this shell.
+     ?stub=1 leaves all of it out to exercise the shell's tiny stand-alone stub (no director: words only, no actions) -->
+<script>
+if (!/[?&]stub=1/.test(location.search)) {
+  var bankTest = /[?&]bank=test\b/.test(location.search);
+  ['../luca-brain.js', bankTest ? null : '../voice/manifest.js', '../luca-voice.js', '../luca-agent.js', '../luca-tours.js', '../luca-director.js']
+    .forEach(function (src) { if (src) document.write('<script src="' + src + '"><\/script>'); });
+}
+</script>
+<link rel="stylesheet" href="luca-2.css">
+<script src="luca-2.js"></script>
+</body>
+</html>

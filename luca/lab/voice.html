@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Luca · Voice lab · The Grey</title>
+<link rel="icon" href="../../shared/img/staging/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F2; --ink: #232323; --ink2: #4A4A4A; --muted: #7A7873; --line: #E4E2DC; --line2: #D6D3CB; --card: #FFFFFF;
+    --green: #2BA36A; --green-soft: #E5F4EC; --red: #C2453D; --red-soft: #F8E7E5; --amber: #B7791F;
+    --skin-a: #EEF4FA; --skin-b: #B9CCDD; --skin-c: #7D96AE; --glow: 150, 190, 230;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  body.p2 { --skin-a: #F0FBF6; --skin-b: #A9DEC6; --skin-c: #5FAE8C; --glow: 120, 220, 175; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 15px/1.55 Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .ribbon { padding: 7px 16px; font-size: 12px; text-align: center; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--card); letter-spacing: .01em; }
+
+  header { max-width: 1320px; margin: 0 auto; padding: 44px 40px 8px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow b { color: var(--ink); font-weight: 600; letter-spacing: .2em; }
+  .eyebrow i { width: 24px; height: 1px; background: var(--line2); display: inline-block; }
+  h1 { margin: 14px 0 10px; font-size: clamp(40px, 7vw, 84px); line-height: .92; letter-spacing: -.045em; text-transform: uppercase; font-weight: 600; }
+  .lead { margin: 0; max-width: 620px; font-size: 17px; color: var(--ink2); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 520px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12.5px; font-weight: 500; color: var(--ink2); white-space: nowrap; }
+  .pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--line2); }
+  .pill.ok::before { background: var(--green); } .pill.no::before { background: var(--red); } .pill.wait::before { background: var(--amber); }
+
+  main { max-width: 1320px; margin: 0 auto; padding: 28px 40px 96px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; align-items: start; }
+  .col { display: grid; gap: 20px; min-width: 0; }
+  .sticky { position: sticky; top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px 26px 24px; min-width: 0; box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 18px 40px -32px rgba(0,0,0,.18); }
+  .card h2 { margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .card h2 span { color: var(--muted); font-weight: 500; letter-spacing: .02em; text-transform: none; font-size: 13px; }
+  .card .sub { margin: 6px 0 18px; color: var(--muted); font-size: 13.5px; }
+  .card .sub code, .readout code { font-family: var(--mono); font-size: .9em; white-space: nowrap; color: var(--ink2); }
+  .num { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0; margin-right: 2px; }
+
+  textarea, .field { width: 100%; border: 1px solid var(--line2); border-radius: 14px; background: #FCFBF9; padding: 14px 16px; font-size: 16px; line-height: 1.5; resize: vertical; transition: border-color .15s, background .15s; }
+  textarea:focus, .field:focus { outline: none; border-color: var(--ink); background: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+  .chip { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--ink2); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+  .chip:hover { border-color: var(--ink); color: var(--ink); background: #fff; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+  .seg { display: inline-flex; padding: 3px; border: 1px solid var(--line2); border-radius: 999px; background: var(--bg); }
+  .seg button { height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .seg button small { font-weight: 500; opacity: .75; }
+  select { height: 40px; padding: 0 34px 0 14px; border: 1px solid var(--line2); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23232323' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center; -webkit-appearance: none; appearance: none; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: transform .12s, background .15s, border-color .15s; }
+  .btn:hover { border-color: var(--ink); } .btn:active { transform: scale(.98); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); padding: 0 22px; }
+  .btn.primary:hover { background: #000; }
+  .btn[disabled] { opacity: .38; cursor: default; pointer-events: none; }
+  .btn svg { width: 15px; height: 15px; }
+  .spacer { flex: 1; }
+  .check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink2); cursor: pointer; user-select: none; }
+  .check input { width: 16px; height: 16px; accent-color: var(--ink); margin: 0; }
+
+  .readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 22px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .readout div { background: #fff; padding: 12px 14px; min-width: 0; }
+  .readout dt { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .readout dd { margin: 4px 0 0; font-size: 13.5px; font-weight: 500; overflow-wrap: anywhere; }
+  .readout dd.voice { font-size: 13px; }
+  .readout .wide { grid-column: span 2; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--bg); color: var(--ink2); border: 1px solid var(--line); vertical-align: 1px; }
+  .tag.g { background: var(--green-soft); color: #1C7A4C; border-color: #CBE9D8; } .tag.r { background: var(--red-soft); color: var(--red); border-color: #F0CFCB; }
+
+  .speech { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .speech section { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; background: #FCFBF9; }
+  .speech h3 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+  .speech p { margin: 0; font-size: 14.5px; line-height: 1.6; overflow-wrap: anywhere; }
+  .chunk { display: inline; padding: 2px 0; border-radius: 4px; background: linear-gradient(transparent 62%, rgba(var(--glow), .35) 62%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .chunk + .chunk { margin-left: 2px; }
+  .chunk sup { font-family: var(--mono); font-size: 9.5px; color: var(--muted); margin-left: 3px; }
+  .w-on { background: var(--ink); color: #fff; border-radius: 3px; }
+
+  /* stage */
+  .stage { display: grid; place-items: center; padding: 10px 0 4px; }
+  .orb { position: relative; width: min(280px, 70vw); aspect-ratio: 1; }
+  .orb .halo { position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(circle, rgba(var(--glow), .55) 0%, rgba(var(--glow), 0) 66%); transform: scale(calc(.86 + var(--lv, 0) * .34)); transition: transform .08s linear; }
+  .orb svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; }
+  .orb .eye { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite; }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.08); } }
+  .orb.listen .ring { opacity: 1; animation: ring 1.6s ease-out infinite; }
+  .orb .ring { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  @keyframes ring { 0% { transform: scale(.94); opacity: .9; } 100% { transform: scale(1.18); opacity: 0; } }
+  .meter { display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; height: 14px; margin: 20px 0 0; }
+  .meter i { border-radius: 2px; background: var(--line); transition: background .06s; }
+  .meter i.on { background: var(--ink); } .meter i.on.hi { background: var(--green); }
+  canvas.wave { width: 100%; height: 76px; display: block; margin-top: 12px; border-radius: 12px; background: #FCFBF9; border: 1px solid var(--line); }
+  .now { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 13px; color: var(--muted); min-height: 24px; }
+  .now b { color: var(--ink); font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .now .lvn { font-family: var(--mono); font-size: 12px; }
+
+  /* listen */
+  .mic-wrap { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
+  .mic { position: relative; width: 104px; height: 104px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 14px 30px -16px rgba(0,0,0,.55); transition: transform .15s, background .2s; }
+  .mic:hover { transform: translateY(-1px); } .mic:active { transform: scale(.97); }
+  .mic svg { width: 34px; height: 34px; }
+  .mic::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--green); opacity: 0; }
+  .mic.on { background: var(--green); }
+  .mic.on::after { animation: pulse 1.4s ease-out infinite; }
+  .mic.hear::after { animation-duration: .8s; }
+  .mic[disabled] { background: var(--line2); cursor: not-allowed; box-shadow: none; }
+  @keyframes pulse { 0% { transform: scale(.92); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+  .mic-label { margin-top: 10px; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .switches { display: grid; gap: 12px; }
+  .switch { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+  .switch input { position: absolute; opacity: 0; pointer-events: none; }
+  .switch .tr { position: relative; flex: none; width: 40px; height: 24px; border-radius: 999px; background: var(--line2); transition: background .2s; }
+  .switch .tr::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+  .switch input:checked + .tr { background: var(--green); }
+  .switch input:checked + .tr::after { transform: translateX(16px); }
+  .switch input:focus-visible + .tr { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .switch b { display: block; font-size: 14px; font-weight: 600; }
+  .switch small { display: block; font-size: 12.5px; color: var(--muted); }
+  .state { display: inline-flex; flex: none; white-space: nowrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--line2); }
+  .state.listening::before, .state.hearing::before { background: var(--green); }
+  .state.error::before { background: var(--red); } .state.error { color: var(--red); }
+  .interim { margin-top: 16px; min-height: 64px; padding: 16px 18px; border-radius: 14px; background: #FCFBF9; border: 1px dashed var(--line2); font-size: 19px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
+  .interim.empty { color: var(--muted); font-weight: 400; font-size: 15px; }
+  .interim .live { color: var(--muted); font-style: italic; }
+  .finals { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .finals li { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 13.5px; animation: in .25s ease-out; }
+  .finals li.ign { opacity: .62; }
+  .finals li q { quotes: none; color: var(--muted); grid-column: 2; font-size: 12.5px; }
+  .finals li strong { font-weight: 600; overflow-wrap: anywhere; }
+  @keyframes in { from { opacity: 0; transform: translateY(-4px); } }
+  .hint { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  .hint svg { flex: none; width: 14px; height: 14px; }
+
+  /* simulate */
+  .sim-in { display: flex; gap: 8px; }
+  .sim-in .field { border-radius: 999px; padding: 0 18px; height: 44px; font-size: 15px; }
+  .parse { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); min-height: 24px; }
+  .parse code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
+
+  /* voices */
+  .vtabs { margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 0 8px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  td.n { font-family: var(--mono); font-size: 11.5px; color: var(--muted); width: 1%; white-space: nowrap; }
+  td.nm { overflow-wrap: anywhere; font-weight: 500; }
+  tr.chosen td.nm::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 8px; vertical-align: 1px; }
+  td .use { height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+  td .use:hover { border-color: var(--ink); }
+  .empty-state { padding: 22px; border: 1px dashed var(--line2); border-radius: 14px; text-align: center; color: var(--muted); font-size: 13.5px; }
+  .empty-state b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+  .empty-state a { white-space: nowrap; color: var(--ink); text-underline-offset: 3px; }
+  .more { margin-top: 10px; background: none; border: 0; padding: 0; font-size: 12.5px; font-weight: 600; color: var(--ink2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* log */
+  .log { margin: 0; padding: 12px 14px; height: 260px; overflow: auto; border-radius: 14px; background: #1C1C1D; color: #D9D7D2; font-family: var(--mono); font-size: 11.5px; line-height: 1.65; list-style: none; }
+  .log li { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .log .t { color: #7D7B76; margin-right: 8px; } .log .e { color: #9CC8F0; } .log .f { color: #8FE0B5; } .log .x { color: #F0A39C; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .link { background: none; border: 0; padding: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .link:hover { color: var(--ink); }
+
+  /* bank */
+  .bank-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+  .bank-tools .field { flex: 1 1 200px; height: 40px; border-radius: 999px; padding: 0 16px; font-size: 14px; }
+  .bank-list { margin-top: 12px; max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: #FCFBF9; overscroll-behavior: contain; }
+  .bl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 2px 12px; align-items: center; padding: 10px 12px 10px 14px; border-bottom: 1px solid var(--line); transition: background .2s; }
+  .bl:last-child { border-bottom: 0; }
+  .bl input { width: 16px; height: 16px; accent-color: var(--ink); margin: 0; }
+  .bl .tx { min-width: 0; cursor: pointer; }
+  .bl .tx b { display: block; font-size: 13.5px; font-weight: 500; overflow-wrap: anywhere; }
+  .bl .tx code { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+  .bl .ms { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .bl .play { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line2); background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--ink); transition: background .15s, border-color .15s, color .15s; }
+  .bl .play svg { width: 12px; height: 12px; }
+  .bl .play:hover { border-color: var(--ink); }
+  .bl.queued { background: rgba(var(--glow), .10); }
+  .bl.on { background: rgba(var(--glow), .28); }
+  .bl.on .play { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 0 0 calc(var(--lv, 0) * 9px) rgba(var(--glow), .6); transition: box-shadow .07s linear; }
+  .bl .play .ic-stop { display: none; } .bl.on .play .ic-play { display: none; } .bl.on .play .ic-stop { display: block; }
+  .bl.empty { display: block; padding: 22px; text-align: center; color: var(--muted); font-size: 13.5px; }
+  .bl.empty b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .toggle { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--ink2); text-decoration: none; }
+  .toggle::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--line2); }
+  .toggle.on { color: var(--ink); border-color: var(--line2); background: #fff; } .toggle.on::before { background: var(--green); }
+  .toggle:hover { border-color: var(--ink); color: var(--ink); }
+  .missing { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+  .missing code { font-family: var(--mono); font-size: 11.5px; color: var(--red); }
+  .dim { opacity: .55; }
+
+  footer { max-width: 1320px; margin: 0 auto; padding: 22px 40px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 1060px) {
+    main { display: flex; flex-direction: column; }
+    .col { display: contents; }
+    #cSay { order: 1; } #cMouth { order: 2; } #cBank { order: 3; } #cListen { order: 4; } #cSim { order: 5; } #cVoices { order: 6; } #cLog { order: 7; }
+    .sticky { position: static; }
+    header { grid-template-columns: 1fr; } .pills { justify-content: flex-start; }
+  }
+  @media (max-width: 640px) {
+    header { padding: 28px 18px 4px; } main { padding: 18px 14px 72px; gap: 14px; } .col { gap: 14px; } footer { padding: 20px 18px 40px; }
+    .card { padding: 20px 18px; border-radius: 18px; }
+    .readout { grid-template-columns: 1fr 1fr; } .readout .wide { grid-column: span 2; }
+    .speech { grid-template-columns: 1fr; }
+    .mic-wrap { grid-template-columns: 1fr; justify-items: center; text-align: left; } .switches { width: 100%; }
+    .lead { font-size: 15.5px; }
+    .card h2 { flex-wrap: wrap; row-gap: 2px; }
+    .sim-in { flex-wrap: wrap; } .sim-in .field { flex: 1 1 100%; } .sim-in .btn { flex: 1; }
+    textarea { min-height: 132px; }
+    .row .spacer { display: none; }
+    td.ty, th.ty { display: none; }
+    .bank-list { max-height: 300px; }
+    .bank-tools .field { flex: 1 1 100%; } .bank-tools .btn { flex: 1 1 auto; }
+    .bl { grid-template-columns: auto minmax(0, 1fr) auto; } .bl .ms { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orb .eye, .orb.listen .ring, .mic.on::after { animation: none; }
+    .orb .halo, .meter i, .bl.on .play { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="ribbon">Concept preview for The Grey · demo data · no orders taken</div>
+
+<header>
+  <div>
+    <div class="eyebrow"><b>THE GREY</b><i></i>Luca · lab</div>
+    <h1>Voice lab</h1>
+    <p class="lead">The voice both Lucas share. On the site Luca speaks only recorded lines from his voice bank, and the mouth follows the real sound. Lines without a recording are captioned while the mouth mimes. Then talk to him: push-to-talk, or hands-free with “Luca, …”.</p>
+  </div>
+  <div class="pills" aria-live="polite">
+    <span class="pill" id="pBank">Voice bank</span>
+    <span class="pill" id="pTts">Device voice</span>
+    <span class="pill" id="pStt">Speech in</span>
+    <span class="pill" id="pVoices">Voices</span>
+    <span class="pill" id="pUnlock">Voice locked</span>
+  </div>
+</header>
+
+<main>
+  <div class="col">
+    <!-- 1. say a line -->
+    <section class="card" id="cSay" aria-labelledby="hSay">
+      <h2 id="hSay"><span class="num">01</span>Say a line <span>speak(text, {persona, mood})</span></h2>
+      <p class="sub">Written the way the brain writes it. A line that matches a recording word for word plays the clip. Anything else is captioned and mimed, or spoken by the device voice when the lab runs with <code>?devicevoice=1</code>.</p>
+      <label for="line" class="sr" style="position:absolute;left:-9999px">Line to speak</label>
+      <textarea id="line" rows="3">Cheapest BPC-157: Juniper at $3.62/mg (10mg, $36.20 a vial). 4 of 5 demo COAs verified ≥ 98.9%. Want me to send it out to bid to the top 5?</textarea>
+      <div class="chips" id="samples"></div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Which Luca">
+          <button type="button" data-p="1" aria-pressed="true">Luca 1 <small>· Concierge</small></button>
+          <button type="button" data-p="2" aria-pressed="false">Luca 2 <small>· Scout</small></button>
+        </div>
+        <select id="mood" aria-label="Mood">
+          <option>neutral</option><option selected>happy</option><option>excited</option><option>thinking</option><option>proud</option><option>concerned</option><option>apologetic</option><option>firm</option>
+        </select>
+        <span class="spacer"></span>
+        <label class="check"><input type="checkbox" id="mime" checked> Move the mouth when silent</label>
+      </div>
+      <div class="row">
+        <button type="button" class="btn primary" id="speak"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Speak</button>
+        <button type="button" class="btn" id="queue" title="speak(text, {interrupt: false})"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h9M2 8h9M2 12h5M12 10v5M9.5 12.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Queue</button>
+        <button type="button" class="btn" id="stop"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="currentColor"/></svg>Stop</button>
+        <span class="spacer"></span>
+        <label class="switch" style="gap:10px"><input type="checkbox" id="enabled" checked><span class="tr"></span><span><b style="font-size:13px">Voice</b></span></label>
+      </div>
+      <dl class="readout">
+        <div class="wide"><dt>Voice</dt><dd class="voice" id="rVoice">…</dd></div>
+        <div class="wide"><dt>Recording</dt><dd id="rMatch">…</dd></div>
+        <div class="wide"><dt>Mouth from</dt><dd id="rSrc">…</dd></div>
+        <div><dt>Rate · pitch</dt><dd id="rPros">…</dd></div>
+        <div><dt>Est. time</dt><dd id="rEst">…</dd></div>
+        <div class="wide"><dt>Last result</dt><dd id="rResult">Nothing spoken yet</dd></div>
+        <div><dt>Utterances</dt><dd id="rChunks">…</dd></div>
+        <div><dt>Word timing</dt><dd id="rWords">…</dd></div>
+      </dl>
+      <div class="speech">
+        <section><h3>Written</h3><p id="written"></p></section>
+        <section><h3>Spoken <span id="spokenLen"></span></h3><p id="spoken"></p></section>
+      </div>
+    </section>
+
+    <!-- 3. bank -->
+    <section class="card" id="cBank" aria-labelledby="hBank">
+      <div class="card-head"><h2 id="hBank"><span class="num">03</span>Voice bank <span>play(ids) · has · lineOf</span></h2><span class="state" id="bState">Loading</span></div>
+      <p class="sub">Luca’s recorded lines for the selected Luca. Play one, or tick a few and play them in order, about 120 ms apart. Clips go through Web Audio: source → analyser → gain → speakers, so the mouth reads the real sound. Tap a line’s words to put them in the Say box.</p>
+      <dl class="readout">
+        <div class="wide"><dt>Bank</dt><dd id="eBank">…</dd></div>
+        <div><dt>Engine</dt><dd id="eKind">…</dd></div>
+        <div><dt>Output</dt><dd id="eGain">…</dd></div>
+      </dl>
+      <div class="bank-tools">
+        <input class="field" id="bFilter" type="search" placeholder="Filter by id or words" aria-label="Filter the voice bank" autocomplete="off">
+        <button type="button" class="btn primary" id="playSel" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Play selected</button>
+        <button type="button" class="btn" id="queueSel" disabled title="play(ids, {interrupt: false})">Queue</button>
+        <button type="button" class="btn" id="playGap" title="play(['tour.bid.3', 'not.recorded', 'tour.bid.5']): the missing id is skipped">Missing-id test</button>
+      </div>
+      <div class="bank-list" id="bankList" role="list"></div>
+      <p class="missing" id="missing" hidden></p>
+      <div class="toggles" id="toggles"></div>
+    </section>
+
+    <!-- 4. listen -->
+    <section class="card" id="cListen" aria-labelledby="hListen">
+      <div class="card-head"><h2 id="hListen"><span class="num">04</span>Talk to him <span>listen({mode})</span></h2><span class="state" id="lState">Idle</span></div>
+      <p class="sub">Push-to-talk ends on its own when you pause. Hands-free keeps listening and only reacts to lines that start or end with “Luca”, unless his menu is open.</p>
+      <div class="mic-wrap">
+        <div>
+          <button type="button" class="mic" id="mic" aria-label="Talk to Luca" title="Voice uses your browser's speech service."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <div class="mic-label" id="micLabel">Tap to talk</div>
+        </div>
+        <div class="switches">
+          <label class="switch"><input type="checkbox" id="hands"><span class="tr"></span><span><b>Hands-free</b><small>Say “Luca, take me to vetted vendors”</small></span></label>
+          <label class="switch"><input type="checkbox" id="attentive"><span class="tr"></span><span><b>Luca’s menu is open</b><small>Then every line counts, no wake word needed</small></span></label>
+        </div>
+      </div>
+      <div class="interim empty" id="interim" aria-live="polite">Words appear here as you speak.</div>
+      <ul class="finals" id="finals"></ul>
+      <p class="hint"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4.2M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Voice uses your browser's speech service. While Luca talks he never acts on his own words; say “Luca, stop” to cut in.</p>
+    </section>
+
+    <!-- 5. simulate -->
+    <section class="card" id="cSim" aria-labelledby="hSim">
+      <h2 id="hSim"><span class="num">05</span>Simulate <span>simulate(text) · parseWake(text)</span></h2>
+      <p class="sub">Acts exactly like a final recognition result, including the hands-free wake rules above. Handy for headless checks and for testing mishearings.</p>
+      <form class="sim-in" id="simForm" autocomplete="off">
+        <input class="field" id="simText" placeholder="Luka, take me to vetted vendors" aria-label="Text to simulate">
+        <button type="submit" class="btn primary">Final</button>
+        <button type="button" class="btn" id="simInterim">Interim</button>
+      </form>
+      <div class="parse" id="parse"></div>
+      <div class="chips" id="simSamples"></div>
+    </section>
+  </div>
+
+  <div class="col sticky">
+    <!-- 2. mouth -->
+    <section class="card" id="cMouth" aria-labelledby="hMouth">
+      <div class="card-head"><h2 id="hMouth"><span class="num">02</span>Mouth <span>speak:level · speak:word</span></h2><span class="state" id="sState">Quiet</span></div>
+      <div class="stage">
+        <div class="orb" id="orb">
+          <div class="halo"></div>
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="skin" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="var(--skin-a)"/><stop offset=".55" stop-color="var(--skin-b)"/><stop offset="1" stop-color="var(--skin-c)"/></radialGradient>
+              <radialGradient id="shine" cx="35%" cy="25%" r="40%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle class="ring" cx="100" cy="100" r="86" fill="none" stroke="var(--green)" stroke-width="2"/>
+            <circle cx="100" cy="100" r="78" fill="url(#skin)"/>
+            <circle cx="100" cy="100" r="78" fill="url(#shine)"/>
+            <g class="eye"><ellipse cx="74" cy="88" rx="10.5" ry="13.5" fill="#1D2530"/><circle cx="77.5" cy="83" r="3.6" fill="#fff"/></g>
+            <g class="eye"><ellipse cx="126" cy="88" rx="10.5" ry="13.5" fill="#1D2530"/><circle cx="129.5" cy="83" r="3.6" fill="#fff"/></g>
+            <path id="mouth" d="M78 128 Q100 124 122 128 Q100 132 78 128Z" fill="#3A2730"/>
+            <path id="tongue" d="M90 132 Q100 128 110 132 Q100 134 90 132Z" fill="#C9667A" opacity="0"/>
+          </svg>
+        </div>
+      </div>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+      <div class="now"><span id="nowWord">The mouth runs on a sound envelope built from the text, resynced by word timings when the voice gives them.</span><span class="lvn" id="lvn">0.00</span></div>
+    </section>
+
+    <!-- 6. voices -->
+    <section class="card" id="cVoices" aria-labelledby="hVoices">
+      <div class="card-head"><h2 id="hVoices"><span class="num">06</span>Device voices <span id="vCount"></span></h2><button type="button" class="link" id="auto">Automatic</button></div>
+      <p class="sub" id="vSub">Ranked for the selected Luca: Edge’s natural voices, then Apple’s enhanced voices, then Google UK English Male. Novelty voices never make the list. Pin one to try it here.</p>
+      <div id="voices"></div>
+    </section>
+
+    <!-- 7. log -->
+    <section class="card" id="cLog" aria-labelledby="hLog">
+      <div class="card-head"><h2 id="hLog"><span class="num">07</span>Events</h2><button type="button" class="link" id="clearLog">Clear</button></div>
+      <ul class="log" id="log" style="margin-top:14px"></ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>For laboratory research use only. Not for human or veterinary use, and not for diagnostic or therapeutic use. Products listed have not been approved by the FDA. Each COA covers one lot.</span>
+  <span>Luca voice module v<span id="ver"></span></span>
+</footer>
+
+<script src="../voice/manifest.js"></script>
+<script src="../luca-voice.js"></script>
+<script>
+(function () {
+  'use strict';
+  var V = window.LucaVoice;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  if (!V) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px">luca-voice.js did not load.</p>'); return; }
+  var persona = 1, showAll = false, lastSpeech = '', wordsSeen = 0;
+  $('ver').textContent = V.version;
+
+  // ---- samples
+  var SAMPLES = [
+    ['Recorded line', 'Step 3: open your Bid List.'],
+    ['Greeting', 'Hi, I’m Luca, your personal shopper on The Grey. Buying retail, wholesale, or just looking?'],
+    ['Price', 'Cheapest BPC-157: Juniper at $3.62/mg (10mg, $36.20 a vial). 4 of 5 demo COAs verified ≥ 98.9%. Want me to send it out to bid to the top 5?'],
+    ['Vendor', 'Apex: Fair, not great. 5.8 (#24 of 44). 4 of 5 demo COAs verified at 98.9%, but on time only 88%. Safer bet: Ember 6.9.'],
+    ['Order', 'Your order TG-420787 is packed. Tracking GR123456789US, ~7–10 days to Canada.'],
+    ['Bidding', 'Sent BR-1004-512 to 5 vendors at Grey Score 5.0+. Bids land in ~2–8 s each → you compare, you accept. RUO only.'],
+    ['Pricing', 'For vendors: $2,000/mo + 15% on bids that close. Unlimited listings and COAs.'],
+    ['Compounds', 'NAD+, GHK-Cu, TB-500, CJC-1295, AOD-9604, PT-141, MOTS-c, 5-Amino-1MQ, Thymosin Alpha-1, Kisspeptin-10 and Melanotan II.'],
+    ['Long', 'Here is the full picture. Five vendors carry everything on your list: Meridian, Fjord, Summit, Keystone and Glacier. Meridian is cheapest at $3.41/mg with a verified 99.2% demo COA from last month; Fjord is two cents more but ships in 3 days; Summit has the best Grey Score at 6.6. I skipped 1 vendor under Grey Score 5.0. Want me to send it out to bid to those five, or narrow it down first?']
+  ];
+  $('samples').innerHTML = SAMPLES.map(function (s, i) { return '<button type="button" class="chip" data-i="' + i + '">' + esc(s[0]) + '</button>'; }).join('');
+  $('samples').addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; $('line').value = SAMPLES[+b.dataset.i][1]; preview(); });
+  var SIM = ['Luka take me to vetted vendors', 'Hey Lucca, open the heat map', 'Luke a scroll down', 'OK Luca click Apex', 'open the heat map', 'Luca', 'walk me through bidding', 'Luca, stop'];
+  $('simSamples').innerHTML = SIM.map(function (s) { return '<button type="button" class="chip">' + esc(s) + '</button>'; }).join('');
+  $('simSamples').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; $('simText').value = b.textContent; parsePreview(); fire(b.textContent); });
+
+  // ---- status pills
+  var DEV = !!V.config().deviceVoice;
+  function bankCount(p) { var b = V.bank, ids = b && b.personas && b.personas[p] && b.personas[p].ids; return ids ? (ids.length != null ? ids.length : Object.keys(ids).length) : 0; }
+  function pills() {
+    var b = V.bank, n1 = bankCount(persona);
+    set('pBank', n1 ? 'ok' : b ? 'wait' : 'wait', n1 ? (b.test ? 'Test bank · ' : 'Voice bank · ') + n1 + ' lines' : b ? 'No recordings yet' : 'Bank loading');
+    set('pTts', DEV ? (V.supported.tts ? 'wait' : 'no') : '', DEV ? (V.supported.tts ? 'Device voice on (lab)' : 'No device voice') : 'Device voice off');
+    set('pStt', V.supported.stt ? 'ok' : 'no', V.supported.stt ? 'Speech in' : 'No speech in');
+    var n = V.voices(persona).length;
+    $('pVoices').style.display = DEV ? '' : 'none';
+    set('pVoices', n ? 'ok' : 'wait', n ? n + ' English voices' : 'No voices reported');
+    set('pUnlock', V.unlocked ? 'ok' : 'wait', V.unlocked ? 'Voice unlocked' : 'Tap Speak to unlock');
+    $('enabled').checked = V.enabled;
+  }
+  function set(id, cls, text) { var el = $(id); el.className = 'pill ' + cls; el.textContent = text; }
+
+  // ---- persona
+  document.querySelector('.seg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-p]'); if (!b) return;
+    persona = +b.dataset.p;
+    document.querySelectorAll('.seg [data-p]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    document.body.classList.toggle('p2', persona === 2);
+    preview(); voices(); pills(); bankUI();
+  });
+
+  // ---- written vs spoken preview
+  function preview() {
+    var text = $('line').value, sp = V.toSpeech(text), chunks = V.utterances(text, persona), pr = V.prosody(persona, $('mood').value);
+    lastSpeech = sp;
+    $('written').textContent = text;
+    var at = 0;
+    $('spoken').innerHTML = chunks.length ? chunks.map(function (c, i) {
+      var start = sp.indexOf(c, at); at = start + c.length;
+      return '<span class="chunk" data-at="' + start + '">' + c.split(/(\s+)/).map(function (w, j, all) {
+        var off = start + all.slice(0, j).join('').length;
+        return /\s/.test(w) || !w ? w : '<span data-c="' + off + '">' + esc(w) + '</span>';
+      }).join('') + '<sup>' + c.length + '</sup></span>';
+    }).join(' ') : '<span style="color:var(--muted)">Nothing to say.</span>';
+    $('spokenLen').textContent = sp.length + ' chars';
+    var name = V.voiceName(persona), list = V.voices(persona), me = list.filter(function (x) { return x.chosen; })[0];
+    var id = V.lineOf(text, persona), item = id && V.bank && V.bank.personas[persona] && V.bank.personas[persona].ids[id];
+    if (!DEV) $('rVoice').innerHTML = name ? esc(name) + ' <span class="tag g">recorded</span>' : '<span style="color:var(--muted)">No recordings for Luca ' + persona + ' yet. Captions, and the mouth mimes.</span>';
+    else $('rVoice').innerHTML = name ? esc(name) + ' <span class="tag">' + esc(me ? me.lang : '') + '</span> <span class="tag ' + (me && !me.local ? 'g' : '') + '">' + (me && !me.local ? 'network' : 'on device') + '</span>'
+      : '<span style="color:var(--muted)">' + (V.supported.tts ? 'Engine default (en-US). This browser lists no voices.' : 'No speech engine in this browser. The mouth still mimes each line.') + '</span>';
+    $('rMatch').innerHTML = id ? '<span class="tag g">clip</span> <code>' + esc(id) + '</code>' + (item && item.ms ? ' · ' + (item.ms / 1000).toFixed(1) + ' s' : '')
+      : '<span class="tag">none</span> ' + (DEV ? 'the device voice says it' : 'captioned and mimed (resolves “silent”)');
+    markMatch(id);
+    $('rPros').textContent = pr.rate.toFixed(2) + ' · ' + pr.pitch.toFixed(2);
+    $('rEst').textContent = (V.estimate(text, persona) / 1000).toFixed(1) + ' s';
+    $('rChunks').textContent = chunks.length ? chunks.length + ' · ' + chunks.map(function (c) { return c.length; }).join(' / ') + ' chars' : '0';
+  }
+  $('line').addEventListener('input', preview);
+  $('mood').addEventListener('change', preview);
+
+  // ---- speaking
+  function say(interrupt) {
+    V.unlock();   // inside the click: primes the engine
+    pills();
+    wordsSeen = 0; t0play = Date.now();
+    $('rResult').innerHTML = '<span class="tag">speaking…</span>';
+    var t0 = Date.now();
+    V.speak($('line').value, { persona: persona, mood: $('mood').value, interrupt: interrupt, mime: $('mime').checked }).then(function (reason) {
+      var good = reason === 'done';
+      $('rResult').innerHTML = '<span class="tag ' + (good ? 'g' : /error|locked|unsupported/.test(reason) ? 'r' : '') + '">' + esc(reason) + '</span> after ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + explain(reason);
+      pills();
+    });
+  }
+  function explain(r) {
+    return { locked: ' · the browser needs a tap first', off: ' · voice is switched off', unsupported: ' · no audio here', error: ' · nothing could play', interrupted: ' · a newer line took over', 'barge-in': ' · you talked over him', stopped: '', empty: ' · nothing speakable', done: '',
+      silent: ' · no recording for this line: captioned and mimed', missing: ' · none of those ids are recorded' }[r] || '';
+  }
+  $('speak').addEventListener('click', function () { say(true); });
+  $('queue').addEventListener('click', function () { say(false); });
+  $('stop').addEventListener('click', function () { V.stop(); });
+  $('enabled').addEventListener('change', function () { V.enabled = this.checked; pills(); });
+
+  // ---- mouth, meter, wave
+  var meter = $('meter'), bars = [], i;
+  for (i = 0; i < 28; i++) { bars.push(document.createElement('i')); meter.appendChild(bars[i]); }
+  var level = 0, shown = 0, hist = [], orb = $('orb'), mouth = $('mouth'), tongue = $('tongue');
+  function drawMouth(v) {
+    var w = 23 - v * 5, h = 2 + v * 24, up = 127 - v * 3;
+    mouth.setAttribute('d', 'M' + (100 - w) + ' 128 Q100 ' + up.toFixed(1) + ' ' + (100 + w) + ' 128 Q100 ' + (130 + h).toFixed(1) + ' ' + (100 - w) + ' 128Z');
+    tongue.setAttribute('d', 'M' + (100 - w * .5) + ' ' + (129 + h * .7).toFixed(1) + ' Q100 ' + (125 + h * .55).toFixed(1) + ' ' + (100 + w * .5) + ' ' + (129 + h * .7).toFixed(1) + ' Q100 ' + (130 + h * .9).toFixed(1) + ' ' + (100 - w * .5) + ' ' + (129 + h * .7).toFixed(1) + 'Z');
+    tongue.setAttribute('opacity', v > .25 ? Math.min(1, (v - .25) * 2.5).toFixed(2) : '0');
+    orb.style.setProperty('--lv', v.toFixed(3));
+    var on = Math.round(v * bars.length);
+    for (var k = 0; k < bars.length; k++) { bars[k].className = k < on ? (k > bars.length * .72 ? 'on hi' : 'on') : ''; }
+    $('lvn').textContent = v.toFixed(2);
+  }
+  var cv = $('wave'), cx = cv.getContext('2d');
+  function sizeCanvas() { var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); }
+  function drawWave() {
+    var W = cv.width, H = cv.height, n = 90, bw = W / n, d = window.devicePixelRatio || 1;
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = '#E4E2DC'; cx.fillRect(0, H / 2 - .5 * d, W, 1 * d);
+    for (var k = 0; k < hist.length; k++) {
+      var v = hist[k], bh = Math.max(1.5 * d, v * (H - 12 * d));
+      cx.fillStyle = v > .72 ? '#2BA36A' : '#232323';
+      cx.globalAlpha = .25 + .75 * (k / hist.length);
+      cx.fillRect(W - (hist.length - k) * bw + bw * .2, (H - bh) / 2, bw * .6, bh);
+    }
+    cx.globalAlpha = 1;
+  }
+  sizeCanvas(); window.addEventListener('resize', function () { sizeCanvas(); drawWave(); });
+  setInterval(function () {
+    shown += (level - shown) * .6;
+    if (!V.speaking) level *= .6;
+    hist.push(shown); if (hist.length > 90) hist.shift();
+    drawMouth(shown); drawWave();
+  }, 66);
+
+  var lastSrc = '';
+  V.on('speak:level', function (d) {
+    level = d.v;
+    $('bankList').style.setProperty('--lv', d.v);   // the playing row's ring follows the voice (the mouth card is off-screen on a phone)
+    if (d.src && d.src !== lastSrc) { lastSrc = d.src; $('rSrc').innerHTML = d.src === 'analyser' ? '<span class="tag g">analyser</span> the clip’s real sound' : '<span class="tag">text</span> an envelope built from the words'; }
+  });
+  V.on('speak:start', function (d) {
+    var clips = d.kind === 'clips';
+    $('sState').textContent = d.silent ? 'Miming' : clips ? 'Playing' : 'Speaking'; $('sState').className = 'state listening';
+    $('rWords').textContent = d.silent ? 'estimated (mime)' : clips ? 'estimated from the clip' : 'waiting…';
+    $('nowWord').textContent = d.silent ? 'No sound' + (d.reason === 'locked' ? ' until the first tap' : '') + ': the mouth follows the words.' : d.voice ? 'Voice: ' + d.voice : 'Engine default voice';
+    if (clips && d.ids) markQueued(d.ids);
+  });
+  V.on('speak:clip', function (d) { markPlaying(d.id); });
+  V.on('speak:word', function (d) {
+    wordsSeen++;
+    $('rWords').innerHTML = '<span class="tag g">boundaries</span> ' + wordsSeen;
+    $('nowWord').innerHTML = '<b>' + esc(d.word) + '</b>';
+    document.querySelectorAll('#spoken .w-on').forEach(function (x) { x.classList.remove('w-on'); });
+    var el = document.querySelector('#spoken [data-c="' + d.charIndex + '"]'); if (el) el.classList.add('w-on');
+  });
+  V.on('speak:end', function (d) {
+    $('sState').textContent = 'Quiet'; $('sState').className = 'state';
+    if (!wordsSeen && $('rWords').textContent === 'waiting…') $('rWords').innerHTML = '<span class="tag">none</span> envelope only';
+    document.querySelectorAll('#spoken .w-on').forEach(function (x) { x.classList.remove('w-on'); });
+    if (!V.speaking) { markQueued([]); markPlaying(null); }
+    lastResult(d);
+  });
+
+  // ---- listening
+  var handle = null;
+  function micUI() {
+    var m = V.listening, mic = $('mic');
+    mic.classList.toggle('on', m !== 'off');
+    orb.classList.toggle('listen', m !== 'off');
+    $('micLabel').textContent = m === 'once' ? 'Listening…' : m === 'handsfree' ? 'Hands-free on' : 'Tap to talk';
+    $('hands').checked = m === 'handsfree';
+  }
+  if (!V.supported.stt) {
+    $('mic').disabled = true; $('hands').disabled = true;
+    $('micLabel').textContent = 'Not in this browser';
+    $('interim').textContent = 'This browser has no speech recognition (Firefox, for one). Use Simulate below, or try Chrome, Edge or Safari.';
+  }
+  $('mic').addEventListener('click', function () {
+    V.unlock(); pills();
+    if (V.listening === 'once') { if (handle) handle.stop(); return; }
+    handle = V.listen({ mode: 'once' }); micUI();
+  });
+  $('hands').addEventListener('change', function () {
+    V.unlock(); pills();
+    if (this.checked) handle = V.listen({ mode: 'handsfree' }); else if (handle) handle.stop();
+    micUI();
+  });
+  $('attentive').addEventListener('change', function () { V.attentive = this.checked; });
+  V.on('listen:state', function (d) {
+    var el = $('lState');
+    el.className = 'state ' + d.state;
+    el.textContent = d.state === 'error' ? 'Error · ' + (d.error || '') : d.state.charAt(0).toUpperCase() + d.state.slice(1);
+    $('mic').classList.toggle('hear', d.state === 'hearing');
+    micUI();
+    if (d.state === 'error') {
+      var msg = { 'not-allowed': 'Microphone blocked. Allow it in the address bar, then try again.', 'service-not-allowed': 'The speech service is not allowed here.', 'no-speech': 'Didn’t catch anything. Tap and try again.', network: 'The speech service could not be reached.', 'audio-capture': 'No microphone found.', unsupported: 'No speech recognition in this browser.' }[d.error];
+      if (msg) { $('interim').className = 'interim empty'; $('interim').textContent = msg; }
+    }
+  });
+  V.on('listen:interim', function (d) { $('interim').className = 'interim'; $('interim').innerHTML = '<span class="live">' + esc(d.text) + '</span>'; });
+  function addFinal(cls, title, detail) {
+    var li = document.createElement('li'); li.className = cls;
+    li.innerHTML = title + detail;
+    var ul = $('finals'); ul.insertBefore(li, ul.firstChild); while (ul.children.length > 5) ul.removeChild(ul.lastChild);
+  }
+  V.on('listen:final', function (d) {
+    $('interim').className = 'interim'; $('interim').textContent = d.text;
+    addFinal('', '<span class="tag ' + (d.wake ? 'g' : '') + '">' + (d.bargeIn ? 'barge-in' : d.wake ? 'wake' : 'heard') + '</span>',
+      '<strong>' + (d.command ? esc(d.command) : '<span style="color:var(--muted)">(just “Luca”: the next line counts)</span>') + '</strong><q>“' + esc(d.text) + '”' + (d.simulated ? ' · simulated' : '') + '</q>');
+  });
+  V.on('listen:ignored', function (d) { addFinal('ign', '<span class="tag">ignored</span>', '<strong>' + esc(d.text) + '</strong><q>hands-free, no wake word, menu closed</q>'); });
+
+  // ---- simulate
+  function parsePreview() {
+    var t = $('simText').value;
+    if (!t.trim()) { $('parse').innerHTML = 'Type to see how the wake word parser reads it.'; return; }
+    var p = V.parseWake(t);
+    $('parse').innerHTML = 'wake <code>' + p.wake + '</code> command <code>' + (p.command ? esc(p.command) : '∅') + '</code>';
+  }
+  function fire(t) { V.unlock(); var d = V.simulate(t); if (!d && V.listening === 'handsfree') { /* shown as ignored */ } }
+  $('simText').addEventListener('input', parsePreview);
+  $('simForm').addEventListener('submit', function (e) { e.preventDefault(); var t = $('simText').value.trim(); if (t) fire(t); });
+  $('simInterim').addEventListener('click', function () { var t = $('simText').value.trim(); if (t) V.simulate(t, { interim: true }); });
+  parsePreview();
+
+  // ---- the bank: lines, play, queue, missing ids, engine readout
+  var PLAY_SVG = '<svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>' +
+    '<svg class="ic-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="currentColor"/></svg>';
+  var picked = [], matchId = null;
+  function bankIds(p) {
+    var b = V.bank, P = b && b.personas && b.personas[p]; if (!P || !P.ids) return [];
+    if (P.ids.length != null) return P.ids.map(function (id) { return { id: id, text: '', ms: 0 }; });
+    return Object.keys(P.ids).map(function (id) { return { id: id, text: P.ids[id].text || '', ms: P.ids[id].ms || 0 }; });
+  }
+  function bankUI() {
+    var b = V.bank, all = bankIds(persona), q = $('bFilter').value.trim().toLowerCase();
+    var list = q ? all.filter(function (x) { return (x.id + ' ' + x.text).toLowerCase().indexOf(q) >= 0; }) : all;
+    picked = picked.filter(function (id) { return all.some(function (x) { return x.id === id; }); });
+    var st = $('bState');
+    st.className = 'state' + (all.length ? ' listening' : '');
+    st.textContent = !b ? 'Loading' : all.length ? (b.test ? 'Test bank' : 'Recorded') : 'Not recorded yet';
+    $('eBank').innerHTML = !b ? 'Loading…' : all.length
+      ? esc(V.voiceName(persona) || 'Luca ' + persona) + ' · ' + all.length + ' lines · ' + fmtMs(all.reduce(function (a, x) { return a + x.ms; }, 0)) + ' <span class="tag' + (b.test ? '' : ' g') + '">' + (b.test ? 'test bank' : 'v' + b.version) + '</span>'
+      : '<span style="color:var(--muted)">voice/manifest.js has no clips for Luca ' + persona + ' yet. Try the test bank.</span>';
+    $('bankList').innerHTML = list.length ? list.map(function (x) {
+      return '<div class="bl' + (x.id === matchId ? ' queued' : '') + '" role="listitem" data-id="' + esc(x.id) + '"><input type="checkbox" aria-label="Select ' + esc(x.id) + '"' + (picked.indexOf(x.id) >= 0 ? ' checked' : '') + '>' +
+        '<div class="tx" title="Put these words in the Say box"><b>' + esc(x.text || x.id) + '</b><code>' + esc(x.id) + '</code></div><span class="ms">' + (x.ms ? (x.ms / 1000).toFixed(1) + ' s' : '') + '</span>' +
+        '<button type="button" class="play" aria-label="Play ' + esc(x.id) + '">' + PLAY_SVG + '</button></div>';
+    }).join('') : '<div class="bl empty"><b>' + (all.length ? 'No line matches' : b ? 'No recordings yet' : 'Loading the bank…') + '</b>' + (all.length ? 'Clear the filter to see all ' + all.length + '.' : b ? 'Load the test bank below: WAV tones shaped like speech, under real line ids.' : '') + '</div>';
+    $('playSel').disabled = !picked.length; $('queueSel').disabled = !picked.length;
+    $('playSel').lastChild.textContent = picked.length > 1 ? 'Play ' + picked.length + ' in order' : 'Play selected';
+    var miss = V.missing.filter(function (m) { return m.persona === persona; });
+    $('missing').hidden = !miss.length;
+    $('missing').innerHTML = miss.length ? 'Asked for but not recorded: ' + miss.map(function (m) { return '<code>' + esc(m.id) + '</code>'; }).join(', ') + '. play() skipped them.' : '';
+    toggles();
+  }
+  function fmtMs(ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function toggles() {
+    var u = new URL(location.href), q = u.searchParams, test = q.get('bank') === 'test' || !!(V.bank && V.bank.test);
+    var href = function (k, v) { var x = new URL(location.href); if (v) x.searchParams.set(k, v); else x.searchParams.delete(k); return x.pathname + x.search + x.hash; };
+    $('toggles').innerHTML =
+      '<a class="toggle' + (test ? ' on' : '') + '" href="' + esc(href('bank', test ? '' : 'test')) + '">Test bank</a>' +
+      '<a class="toggle' + (DEV ? ' on' : '') + '" href="' + esc(href('devicevoice', DEV ? '' : '1')) + '" title="Lab only. The site never uses the device voice.">Device voice ' + (DEV ? 'on' : 'off') + '</a>' +
+      (test || !V.bank || bankIds(persona).length ? '' : '<button type="button" class="toggle" id="loadTest">Load the test bank here</button>');
+  }
+  function markMatch(id) { matchId = id; document.querySelectorAll('#bankList .bl').forEach(function (r) { r.classList.toggle('queued', r.dataset.id === id); }); }
+  function markQueued(ids) { document.querySelectorAll('#bankList .bl').forEach(function (r) { r.classList.toggle('queued', ids.indexOf(r.dataset.id) >= 0 || r.dataset.id === matchId); }); }
+  function markPlaying(id) {
+    var row = null;
+    document.querySelectorAll('#bankList .bl').forEach(function (r) {
+      var on = r.dataset.id === id, b = r.querySelector('.play'); r.classList.toggle('on', on); if (on) row = r;
+      if (b) b.setAttribute('aria-label', (on ? 'Stop ' : 'Play ') + r.dataset.id);
+    });
+    if (!id) $('bankList').style.setProperty('--lv', 0);
+    if (row) { var box = $('bankList'), top = row.offsetTop - box.offsetTop; if (top < box.scrollTop || top + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top - 8; }
+  }
+  var t0play = 0;
+  function play(ids, interrupt) {
+    V.unlock(); pills();   // inside the tap
+    wordsSeen = 0; t0play = Date.now();
+    $('rResult').innerHTML = '<span class="tag">playing…</span>';
+    V.play(ids, { persona: persona, interrupt: interrupt }).then(function (reason) { if (reason === 'missing') lastResult({ reason: reason }); bankUI(); });
+  }
+  function lastResult(d) {
+    var r = d.reason, good = r === 'done';
+    $('rResult').innerHTML = '<span class="tag ' + (good ? 'g' : /error|locked|unsupported|missing/.test(r) ? 'r' : '') + '">' + esc(r) + '</span>' + (t0play ? ' after ' + ((Date.now() - t0play) / 1000).toFixed(1) + ' s' : '') + explain(r);
+  }
+  $('bankList').addEventListener('click', function (e) {
+    var row = e.target.closest('.bl[data-id]'); if (!row) return;
+    var id = row.dataset.id;
+    if (e.target.closest('.play')) { if (row.classList.contains('on') && V.speaking) { V.stop(); return; } return play([id], true); }   // the playing line's button stops it
+    if (e.target.matches('input')) { var k = picked.indexOf(id); if (e.target.checked && k < 0) picked.push(id); if (!e.target.checked && k >= 0) picked.splice(k, 1); return bankUI(); }
+    if (e.target.closest('.tx')) { var it = bankIds(persona).filter(function (x) { return x.id === id; })[0]; if (it && it.text) { $('line').value = it.text; preview(); } }
+  });
+  $('bFilter').addEventListener('input', bankUI);
+  $('playSel').addEventListener('click', function () { if (picked.length) play(picked.slice(), true); });
+  $('queueSel').addEventListener('click', function () { if (picked.length) play(picked.slice(), false); });
+  $('playGap').addEventListener('click', function () {
+    var ids = bankIds(persona).map(function (x) { return x.id; }), a = ids.indexOf('tour.bid.3') >= 0 ? 'tour.bid.3' : ids[0], c = ids.indexOf('tour.bid.5') >= 0 ? 'tour.bid.5' : ids[1];
+    play([a, 'not.recorded', c].filter(Boolean), true);
+  });
+  $('toggles').addEventListener('click', function (e) {
+    if (e.target.id !== 'loadTest') return;
+    e.target.disabled = true; e.target.textContent = 'Loading…';
+    V.loadBank('test').then(function () { bankUI(); preview(); pills(); });
+  });
+  V.on('bank', function () { bankUI(); preview(); pills(); });
+  V.on('bank:missing', bankUI);
+  // what plays right now, from LucaVoice.engine()
+  var lastEng = '';
+  setInterval(function () {
+    var e = V.engine(), kind = { webaudio: 'Web Audio', element: '&lt;audio&gt;', mime: 'mime (silent)', tts: 'device voice', idle: 'idle' }[e.kind] || esc(e.kind);
+    var ctx = e.context === 'running' ? '<span class="tag g">running</span>' : '<span class="tag">' + esc(e.context) + '</span>';
+    var out = e.gain == null ? '<span style="color:var(--muted)">starts on the first tap</span>' : e.gain === 0 ? '<span class="tag">gain 0</span> ' + (e.silent ? 'muted page' : 'fading') : '<span class="tag g">gain ' + e.gain + '</span> speakers';
+    var html = kind + ' ' + ctx + '|' + out;
+    if (html === lastEng) return; lastEng = html;
+    $('eKind').innerHTML = kind + ' ' + ctx; $('eGain').innerHTML = out;
+  }, 200);
+
+  // ---- voices table
+  function voices() {
+    var list = V.voices(persona), box = $('voices');
+    $('cVoices').classList.toggle('dim', !DEV);
+    if (!DEV) {
+      $('vCount').textContent = '';
+      box.innerHTML = '<div class="empty-state"><b>Off on the site</b>Luca speaks only his recordings. Open the lab with <a href="?devicevoice=1">?devicevoice=1</a> to compare this browser’s voices.</div>';
+      return;
+    }
+    $('vCount').textContent = list.length ? list.length + ' ranked for Luca ' + persona : '';
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-state"><b>No voices reported</b>Headless and some Linux browsers list none. Luca still speaks with the engine default, and the mouth still moves.</div>';
+      return;
+    }
+    var rows = showAll ? list : list.slice(0, 8);
+    box.innerHTML = '<table><thead><tr><th>#</th><th>Voice</th><th class="ty">Type</th><th>Score</th><th></th></tr></thead><tbody>' + rows.map(function (v, k) {
+      return '<tr class="' + (v.chosen ? 'chosen' : '') + '"><td class="n">' + (k + 1) + '</td><td class="nm">' + esc(v.name) + ' <span class="tag">' + esc(v.lang) + '</span></td><td class="ty">' + (v.local ? 'on device' : 'network') + '</td><td class="n">' + v.score + '</td><td>' +
+        (v.chosen ? '' : '<button type="button" class="use" data-name="' + esc(v.name) + '">Use</button>') + '</td></tr>';
+    }).join('') + '</tbody></table>' + (list.length > 8 ? '<button type="button" class="more" id="more">' + (showAll ? 'Show top 8' : 'Show all ' + list.length) + '</button>' : '');
+  }
+  $('voices').addEventListener('click', function (e) {
+    var b = e.target.closest('.use'); if (b) { V.choose(persona, b.dataset.name); voices(); preview(); return; }
+    if (e.target.id === 'more') { showAll = !showAll; voices(); }
+  });
+  $('auto').addEventListener('click', function () { V.choose(persona, null); voices(); preview(); });
+  V.on('voices', function () { voices(); preview(); pills(); });
+
+  // ---- event log
+  var logEl = $('log'), levelCount = 0, levelLine = null, lastLevelSec = 0;
+  function stamp() { var d = new Date(); return ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2) + '.' + ('00' + d.getMilliseconds()).slice(-3); }
+  function log(evt, data, cls) {
+    var li = document.createElement('li');
+    li.innerHTML = '<span class="t">' + stamp() + '</span><span class="' + (cls || 'e') + '">' + esc(evt) + '</span> ' + esc(data == null ? '' : JSON.stringify(data));
+    logEl.appendChild(li); while (logEl.children.length > 120) logEl.removeChild(logEl.firstChild);
+    logEl.scrollTop = logEl.scrollHeight;
+    return li;
+  }
+  V.on('*', function (evt, d) {
+    if (evt === 'speak:level') {
+      levelCount++;
+      var now = Date.now();
+      if (!levelLine || now - lastLevelSec > 1000) { levelLine = log('speak:level', null); levelCount = 1; lastLevelSec = now; }
+      levelLine.lastChild.textContent = ' ×' + levelCount + ' in the last second · v=' + d.v.toFixed(2);
+      return;
+    }
+    levelLine = null;
+    if (evt === 'speak:word') return log(evt, { i: d.charIndex, word: d.word });
+    log(evt, d, /final/.test(evt) ? 'f' : /error/.test(JSON.stringify(d || '')) ? 'x' : 'e');
+  });
+  $('clearLog').addEventListener('click', function () { logEl.innerHTML = ''; levelLine = null; });
+
+  preview(); voices(); pills(); micUI(); bankUI();
+  log('ready', { version: V.version, supported: V.supported, deviceVoice: DEV, bank: V.bank ? { version: V.bank.version, test: !!V.bank.test, luca1: bankCount(1), luca2: bankCount(2) } : null, luca1: V.voiceName(1), luca2: V.voiceName(2) });
+})();
+</script>
+</body>
+</html>

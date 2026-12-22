@@ -1,0 +1,266 @@
+/* The Grey concept switcher. Loaded twice on purpose: in the page <head> (positions the host) and inside the
+   switcher's shadow root (everything else). Every selector is prefixed, so neither copy touches page UI.
+   Resets use :where() so they carry zero specificity and never beat the component rules below.
+   The pill is its own opaque surface (light on A and C, graphite on B) with its own ring and shadow, so it stays
+   legible over any page section, light or dark. The host carries data-luca-avoid: Luca keeps clear of it.
+   It never rests on content: .is-compact folds it to the round mark, .is-tucked slides it into a slim edge handle
+   (switcher.js decides which from what is under it). */
+
+/* ---------- document scope: the host ---------- */
+#grey-switcher-host { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 8000; }
+@media (max-width: 560px) { #grey-switcher-host { left: calc(10px + env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); } }
+@media print { #grey-switcher-host { display: none !important; } }
+
+/* ---------- shadow scope ---------- */
+:host { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 8000; }
+@media (max-width: 560px) { :host { left: calc(10px + env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); } }
+
+.gsw {
+  --gsw-bg: rgba(255, 255, 255, .97);
+  --gsw-panel: #ffffff;
+  --gsw-ink: #1c1c1c;
+  --gsw-ink-2: #3f3e3b;
+  --gsw-muted: #67655f;
+  --gsw-line: rgba(28, 28, 28, .1);
+  --gsw-ring: rgba(20, 20, 20, .1);
+  --gsw-hover: rgba(28, 28, 28, .045);
+  --gsw-current: rgba(28, 28, 28, .06);
+  --gsw-mark-bg: #232323;
+  --gsw-mark-fg: #f6f5f2;
+  --gsw-press-bg: #232323;
+  --gsw-press-fg: #f6f5f2;
+  --gsw-accent: #1e8a4f;
+  --gsw-focus: #1e8a4f;
+  --gsw-shadow: 0 0 0 1px var(--gsw-ring), 0 1px 2px rgba(20, 20, 20, .1), 0 12px 30px -12px rgba(20, 20, 20, .42);
+  --gsw-shadow-lg: 0 0 0 1px var(--gsw-ring), 0 2px 6px rgba(20, 20, 20, .08), 0 28px 60px -18px rgba(20, 20, 20, .4);
+  --gsw-edge: 16px;     /* the host's distance from the left edge (see :host), so the tucked handle can sit at --gsw-tab-x */
+  --gsw-tab: 11px;      /* the tucked handle's width */
+  --gsw-tab-x: 2px;     /* ...and its distance from the screen edge: 5px clear of text that starts 18px in */
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.3;
+  color: var(--gsw-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: left;
+  letter-spacing: 0;
+  text-transform: none;
+  word-spacing: normal;
+  white-space: normal;
+}
+.gsw[data-theme="dark"] {
+  --gsw-bg: rgba(22, 22, 24, .97);
+  --gsw-panel: #141416;
+  --gsw-ink: #ecebe7;
+  --gsw-ink-2: #cfcdc7;
+  --gsw-muted: #a3a19b;
+  --gsw-line: rgba(255, 255, 255, .11);
+  --gsw-ring: rgba(255, 255, 255, .16);
+  --gsw-hover: rgba(255, 255, 255, .05);
+  --gsw-current: rgba(255, 255, 255, .07);
+  --gsw-mark-bg: #ecebe7;
+  --gsw-mark-fg: #0b0b0c;
+  --gsw-press-bg: #ecebe7;
+  --gsw-press-fg: #0b0b0c;
+  --gsw-accent: #d5be92;
+  --gsw-focus: #d5be92;
+  --gsw-shadow: 0 0 0 1px var(--gsw-ring), 0 1px 2px rgba(0, 0, 0, .5), 0 12px 30px -10px rgba(0, 0, 0, .8);
+  --gsw-shadow-lg: 0 0 0 1px var(--gsw-ring), 0 2px 6px rgba(0, 0, 0, .4), 0 30px 70px -20px rgba(0, 0, 0, .85);
+}
+/* zero-specificity resets: any component class below wins over these */
+:where(.gsw) *, :where(.gsw) *::before, :where(.gsw) *::after { box-sizing: border-box; }
+:where(.gsw) :is(a, button) { font: inherit; color: inherit; text-decoration: none; margin: 0; -webkit-tap-highlight-color: transparent; }
+:where(.gsw) button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:where(.gsw) ul { list-style: none; margin: 0; padding: 0; }
+:where(.gsw) :focus { outline: none; }
+:where(.gsw) :focus-visible { outline: 2px solid var(--gsw-focus); outline-offset: 2px; }
+
+/* ---------- pill ---------- */
+.gsw-pill {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 40px; padding: 0 14px 0 6px;
+  border-radius: 999px;
+  background: var(--gsw-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 0;
+  box-shadow: var(--gsw-shadow);
+  color: var(--gsw-ink);
+  white-space: nowrap;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease, background-color .25s ease,
+    gap .28s cubic-bezier(.2, .8, .2, 1), padding .28s cubic-bezier(.2, .8, .2, 1);
+}
+/* label parts can fold away (see .is-compact below) */
+.gsw-pill > .gsw-brand, .gsw-pill > .gsw-state, .gsw-pill > .gsw-chev {
+  max-width: 320px; overflow: hidden;
+  transition: max-width .28s cubic-bezier(.2, .8, .2, 1), opacity .2s ease, padding .28s ease, border-color .2s ease,
+    transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+/* folded: the closed pill would hide a page control under it, so only the round mark stays (hover/focus unfolds) */
+.gsw.is-compact:not(.is-open) .gsw-pill:not(:hover):not(:focus-visible) { gap: 0; padding: 0 6px; }
+.gsw.is-compact:not(.is-open) .gsw-pill:not(:hover):not(:focus-visible) > .gsw-brand,
+.gsw.is-compact:not(.is-open) .gsw-pill:not(:hover):not(:focus-visible) > .gsw-state,
+.gsw.is-compact:not(.is-open) .gsw-pill:not(:hover):not(:focus-visible) > .gsw-chev { max-width: 0; opacity: 0; }
+.gsw.is-compact:not(.is-open) .gsw-pill:not(:hover):not(:focus-visible) > .gsw-state { padding-left: 0; border-left-color: transparent; border-left-width: 0; }
+/* tucked: even the round mark would cover text (A and B start text 40-48px in, phones 18-20px), so the closed pill
+   slides into a slim handle at the left edge with a small chevron. Drawn with a transform: the host keeps its place,
+   so Luca's no-go rect stays put. Hover (a bridge keeps the pointer on it while it slides out) or focus shows the full
+   pill; a tap or click on the handle opens the panel. */
+.gsw-pill > .gsw-mark { transition: width .28s cubic-bezier(.2, .8, .2, 1), opacity .2s ease; }
+.gsw-pill::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; margin: -3px 0 0 -4px;
+  border: solid var(--gsw-muted); border-width: 1.5px 1.5px 0 0; border-radius: 1px;
+  transform: rotate(45deg) scale(.5); opacity: 0; pointer-events: none;
+  transition: opacity .18s ease, transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.gsw-pill:hover { transform: translateY(-1px); box-shadow: var(--gsw-shadow-lg); }
+.gsw-pill:active { transform: translateY(0) scale(.985); }
+.gsw-mark {
+  flex: none; display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--gsw-mark-bg); color: var(--gsw-mark-fg);
+}
+.gsw-mark svg { display: block; }
+.gsw-brand {
+  font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gsw-ink);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.gsw-brand i, .gsw-state i { font-style: normal; color: var(--gsw-muted); }
+.gsw-state {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding-left: 10px; margin-left: 0;
+  border-left: 1px solid var(--gsw-line);
+  font-size: 12.5px; font-weight: 500; color: var(--gsw-ink-2);
+}
+.gsw-state b {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0;
+  background: var(--gsw-ink); color: var(--gsw-panel);
+}
+.gsw-chev { flex: none; color: var(--gsw-muted); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.gsw.is-open .gsw-chev { transform: rotate(180deg); }
+
+/* ---------- panel ---------- */
+.gsw-panel {
+  position: relative; margin: 0 0 10px;          /* in flow above the pill: the host's rect covers pill + panel */
+  width: 332px; max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow: auto;
+  padding: 14px 12px 10px;
+  border-radius: 20px;
+  background: var(--gsw-panel);
+  border: 0;
+  box-shadow: var(--gsw-shadow-lg);
+  color: var(--gsw-ink);
+  transform-origin: 18px 100%;
+  opacity: 0; transform: translateY(8px) scale(.97);
+  transition: opacity .2s ease, transform .24s cubic-bezier(.2, .8, .2, 1);
+  overscroll-behavior: contain;
+}
+.gsw-panel[hidden] { display: none; }
+.gsw.is-shown .gsw-panel { opacity: 1; transform: none; }
+
+.gsw-head { display: flex; align-items: flex-start; gap: 10px; padding: 2px 4px 12px; border-bottom: 1px solid var(--gsw-line); }
+.gsw-head .gsw-mark { width: 32px; height: 32px; }
+.gsw-head-txt { flex: 1; min-width: 0; }
+.gsw-title { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; padding-top: 1px; }
+.gsw-title span {
+  font-size: 9.5px; letter-spacing: .14em; font-weight: 600; color: var(--gsw-accent);
+  padding: 2px 6px; border-radius: 999px; border: 1px solid currentColor;
+}
+.gsw-sub { margin-top: 4px; font-size: 11px; line-height: 1.4; color: var(--gsw-muted); }
+.gsw-x { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--gsw-muted); transition: background-color .15s ease, color .15s ease; }
+.gsw-x:hover { background: var(--gsw-hover); color: var(--gsw-ink); }
+
+.gsw-sec { padding: 12px 0 4px; }
+.gsw-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 6px 8px; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gsw-muted); }
+
+.gsw-hint { font-size: 10.5px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--gsw-muted); opacity: .85; }
+.gsw-opts { display: grid; gap: 2px; }
+.gsw-opt {
+  display: grid; grid-template-columns: 34px 1fr 16px; align-items: center; gap: 12px;
+  padding: 7px 10px 7px 7px; border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.gsw-opt:hover { background: var(--gsw-hover); }
+.gsw-opt[aria-current] { background: var(--gsw-current); border-color: var(--gsw-line); }
+.gsw-tile {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0;
+  border: 1px solid rgba(28, 28, 28, .12);
+}
+.gsw-tile--a { background: #f6f5f2; color: #232323; }
+.gsw-tile--b { background: #0b0b0c; color: #e6e1d6; border-color: rgba(255, 255, 255, .14); }
+.gsw-tile--c { background: #f1e9dc; color: #2a241e; }
+.gsw-opt-txt { display: grid; gap: 1px; min-width: 0; }
+.gsw-opt-name { font-size: 13.5px; font-weight: 600; color: var(--gsw-ink); }
+.gsw-opt-desc { font-size: 11.5px; color: var(--gsw-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gsw-check { color: var(--gsw-accent); opacity: 0; transform: scale(.6); transition: opacity .2s ease, transform .2s ease; }
+.gsw-opt[aria-current] .gsw-check { opacity: 1; transform: none; }
+
+.gsw-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.gsw-luca {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 10px; border-radius: 12px;
+  border: 1px solid var(--gsw-line);
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.gsw-luca:hover { background: var(--gsw-hover); }
+.gsw-luca[aria-pressed="true"] { background: var(--gsw-press-bg); color: var(--gsw-press-fg); border-color: var(--gsw-press-bg); }
+.gsw-luca-n {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  font-size: 11px; font-weight: 700; border: 1px solid currentColor; opacity: .9;
+}
+.gsw-luca-txt { display: grid; gap: 1px; min-width: 0; }
+.gsw-luca-name { font-size: 13px; font-weight: 600; }
+.gsw-luca-desc { font-size: 11px; opacity: .68; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.gsw-back {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 14px; padding: 12px 8px 4px;
+  border-top: 1px solid var(--gsw-line);
+  font-size: 12.5px; font-weight: 500; color: var(--gsw-ink-2);
+  transition: color .15s ease;
+}
+.gsw-back:hover { color: var(--gsw-ink); }
+.gsw-back svg { transition: transform .2s ease; }
+.gsw-back:hover svg { transform: translateX(-2px); }
+
+.gsw.is-switching .gsw-seg { opacity: .55; pointer-events: none; }
+
+/* ---------- phones: compact pill ---------- */
+@media (max-width: 560px) {
+  .gsw { --gsw-edge: 10px; }
+  .gsw-pill { gap: 8px; padding: 0 11px 0 5px; height: 38px; }
+  .gsw-mark { width: 27px; height: 27px; }
+  .gsw-brand, .gsw-state-name { display: none; }
+  .gsw-state { padding-left: 0; border-left: 0; font-size: 12px; }
+  .gsw-panel { margin-bottom: 8px; }
+  .gsw.is-compact:not(.is-open) .gsw-pill:not(:hover):not(:focus-visible) { padding: 0 5px; }
+}
+/* tucked handle (see the note by .gsw-pill::after); after the phone rules so it wins there too */
+@media (hover: hover) {
+  .gsw.is-compact.is-tucked:not(.is-open) .gsw-pill:not(:hover):not(:focus-visible) { gap: 0; padding: 0 calc(var(--gsw-tab) / 2); transform: translateX(calc(var(--gsw-tab-x) - var(--gsw-edge))); }
+  .gsw.is-compact.is-tucked:not(.is-open) .gsw-pill:not(:hover):not(:focus-visible) > .gsw-mark { width: 0; opacity: 0; }
+  .gsw.is-compact.is-tucked:not(.is-open) .gsw-pill:not(:hover):not(:focus-visible)::after { opacity: 1; transform: rotate(45deg) scale(1); transition-delay: .08s; }
+  .gsw.is-compact.is-tucked:not(.is-open) .gsw-pill:hover::before { content: ""; position: absolute; top: -6px; bottom: -6px; right: 100%; width: calc(var(--gsw-edge) + 2px); }
+}
+@media (hover: none) {
+  .gsw.is-compact.is-tucked:not(.is-open) .gsw-pill:not(:focus-visible) { gap: 0; padding: 0 calc(var(--gsw-tab) / 2); transform: translateX(calc(var(--gsw-tab-x) - var(--gsw-edge))); }
+  .gsw.is-compact.is-tucked:not(.is-open) .gsw-pill:not(:focus-visible) > .gsw-mark { width: 0; opacity: 0; }
+  .gsw.is-compact.is-tucked:not(.is-open) .gsw-pill:not(:focus-visible)::after { opacity: 1; transform: rotate(45deg) scale(1); transition-delay: .08s; }
+  /* a bigger touch target, only into the free strip at the edge and below the handle */
+  .gsw.is-compact.is-tucked:not(.is-open) .gsw-pill:not(:focus-visible)::before { content: ""; position: absolute; top: -8px; bottom: calc(-1 * var(--gsw-edge)); left: calc(-1 * var(--gsw-tab-x)); right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gsw-pill, .gsw-pill > *, .gsw-pill::after, .gsw-panel, .gsw-chev, .gsw-check, .gsw-back svg { transition: none !important; }
+  .gsw-pill:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .gsw-pill, .gsw-panel, .gsw-luca { border: 1px solid CanvasText !important; }
+}

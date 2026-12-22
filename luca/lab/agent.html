@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Luca · Agent lab · The Grey</title>
+<link rel="icon" href="../../shared/img/staging/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F2; --ink: #232323; --ink2: #4A4A4A; --muted: #7A7873; --line: #E4E2DC; --line2: #D6D3CB; --card: #FFFFFF;
+    --green: #2BA36A; --green-soft: #E5F4EC; --red: #C2453D; --red-soft: #F8E7E5; --blue: #1F74D6; --blue-soft: #E8F2FC;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 15px/1.55 Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .ribbon { padding: 7px 16px; font-size: 12px; text-align: center; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--card); }
+  header { max-width: 1240px; margin: 0 auto; padding: 44px 40px 8px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow b { color: var(--ink); letter-spacing: .2em; font-weight: 600; }
+  .eyebrow i { width: 24px; height: 1px; background: var(--line2); display: inline-block; }
+  h1 { margin: 14px 0 10px; font-size: clamp(40px, 7vw, 80px); line-height: .92; letter-spacing: -.045em; text-transform: uppercase; font-weight: 600; }
+  .lead { margin: 0; max-width: 720px; font-size: 17px; color: var(--ink2); }
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 40px 96px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; align-items: start; }
+  .col { display: grid; gap: 20px; min-width: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; min-width: 0; box-shadow: 0 18px 40px -32px rgba(0,0,0,.18); }
+  .card h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .card h2 span { color: var(--muted); font-weight: 500; letter-spacing: .02em; text-transform: none; }
+  .sub { margin: 6px 0 18px; color: var(--muted); font-size: 13.5px; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .opt { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line2); border-radius: 16px; background: #FCFBF9; text-align: left; cursor: pointer; transition: border-color .15s, transform .1s; }
+  .opt:hover { border-color: var(--ink); background: #fff; } .opt:active { transform: scale(.985); }
+  .opt b { font-size: 20px; letter-spacing: -.02em; } .opt small { color: var(--muted); font-size: 12.5px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; font-size: 13.5px; color: var(--ink2); }
+  .row label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  select, .field { height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 999px; background: #fff; font-size: 13.5px; }
+  .field { width: 100%; border-radius: 14px; height: 48px; font-size: 16px; }
+  .field:focus { outline: none; border-color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; text-decoration: none; color: var(--ink); }
+  .btn:hover { border-color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .bm { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-weight: 600; font-size: 13.5px; text-decoration: none; border: 1px dashed var(--blue); cursor: grab; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--ink2); cursor: pointer; }
+  .chip:hover { border-color: var(--ink); color: var(--ink); background: #fff; }
+  .chip.null { border-style: dashed; }
+  pre, code { font-family: var(--mono); font-size: 12.5px; }
+  .out { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: #1B1D21; color: #D9E6F2; min-height: 54px; white-space: pre-wrap; word-break: break-word; }
+  .out .k { color: #8FDCFF; } .out .n { color: #9fb3c8; }
+  .tour { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+  .tour:first-of-type { border-top: 0; padding-top: 0; }
+  .tour h3 { margin: 0; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  .tour h3 small { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+  .tour h3 .sp { flex: 1; }
+  .tour ol { margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--ink2); }
+  .tour li { margin: 4px 0; }
+  .tour li code { color: var(--muted); font-size: 11.5px; }
+  .act { display: inline-block; min-width: 44px; padding: 0 6px; margin-right: 6px; border-radius: 6px; background: var(--bg); font: 600 11px/18px var(--mono); color: var(--ink2); text-align: center; }
+  .checks { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--ink2); } .checks li { margin: 6px 0; }
+  .api { font-size: 12.5px; line-height: 1.6; background: #FCFBF9; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; overflow: auto; margin: 0; }
+  .note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 20px 18px 80px; } header { padding: 32px 18px 4px; } .opts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="ribbon">Concept preview for The Grey · internal test page · research use only · nothing here is a live order</div>
+<header>
+  <div class="eyebrow"><b>Luca</b><i></i>Agent lab<i></i>Round 2</div>
+  <h1>Luca walks<br>the page</h1>
+  <p class="lead">Test the shared agent before the shells integrate: Luca finds anything on the page, walks there, taps, types and scrolls for you, follows your clicks, and runs the six tours in <em>Show me</em> or <em>Guide me</em> mode. A small glowing <b>L</b> orb stands in for Luca 1 and Luca 2 here.</p>
+</header>
+<main>
+  <div class="col">
+    <section class="card">
+      <h2>1 · Open an option <span>with the agent and the stand-in orb</span></h2>
+      <p class="sub">Opens the real page in a new tab (C skips its gate) with <code>?stub=1</code>: <code>luca.js</code> loads the brain, the voice bank, <code>luca-voice.js</code>, <code>luca-agent.js</code>, <code>luca-tours.js</code> and <code>luca-director.js</code>, then <code>lab/body-stub.js</code> instead of a shell. The orb registers with <code>LucaDirector</code> like a real shell, so every ask, action, voice line and tour runs the shipping path. Tap the orb, bottom right: type or say what you need, or pick a tour.</p>
+      <div class="opts">
+        <button class="opt" type="button" data-open="a"><b>A</b><span>Elevated</span><small>/a/?stub=1</small></button>
+        <button class="opt" type="button" data-open="b"><b>B</b><span>Obsidian</span><small>/b/?stub=1</small></button>
+        <button class="opt" type="button" data-open="c"><b>C</b><span>Storefront</span><small>/c/?gate=skip&amp;stub=1</small></button>
+      </div>
+      <div class="row">
+        <label>Start a tour <select id="tour"><option value="">none</option></select></label>
+        <label><select id="mode"><option value="show">Show me</option><option value="guide">Guide me</option></select></label>
+        <label><input type="checkbox" id="trace" checked> trace (<code>window.__lucaTrace</code>)</label>
+        <label><input type="checkbox" id="shells"> keep the real shells visible</label>
+      </div>
+      <p class="note" id="status">Pop-ups must be allowed for this page. If a tab reloads, use the bookmarklet below to load Luca again.</p>
+      <div class="row">
+        <a class="bm" id="bm" href="#" title="Drag me to the bookmarks bar">Luca agent</a>
+        <span>Drag to your bookmarks bar, then click it on any page of A, B or C (same origin).</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2 · Talk to it <span>the command grammar, live</span></h2>
+      <p class="sub"><code>LucaAgent.parse(text)</code> turns what you say or type into a UI command. Shopping questions, tours and chit-chat return <code>null</code>: the brain answers those.</p>
+      <input class="field" id="say" type="text" placeholder="Luca, take me to vetted vendors" autocomplete="off" aria-label="Try a phrase">
+      <div class="out" id="parsed" aria-live="polite"><span class="n">Type a phrase.</span></div>
+      <div class="chips" id="samples"></div>
+    </section>
+
+    <section class="card">
+      <h2>3 · The tours <span>what Luca says and does</span></h2>
+      <p class="sub">Every step names a canonical route or <code>data-luca</code> key first and text fallbacks after, so the same tour runs on all three options. Numbers come from the data.</p>
+      <div id="tours"></div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card">
+      <h2>What to check</h2>
+      <ol class="checks">
+        <li>Tap the orb, choose <b>Take me to vetted vendors</b>: it walks to the Vendors link, taps it (a blue ripple), and the page changes.</li>
+        <li>Type <b>open apex</b>: on home it types into search and taps the result; on Vendors it taps the card.</li>
+        <li>Type <b>show me the heat map</b>: it walks to Intelligence, then points at the map. <b>explain this</b> hovers it and reads it out.</li>
+        <li><b>scroll down</b>, <b>back to top</b>, <b>go back</b>, <b>where am I</b>, <b>stop following me</b>, <b>come here</b>.</li>
+        <li>Click around yourself: with Follow on, the orb moves beside what you clicked, never on top. A new page gets a short tip once.</li>
+        <li>Start <b>How bidding works</b> in Guide me: the ring pulses on each target and Luca waits for your tap. <b>Do it for me</b> does the step. With the mic on, say <i>next</i>, <i>do it for me</i>, <i>say that again</i> or <i>stop</i>.</li>
+        <li>Safety: Luca never taps Place order, attestation or age checks, Submit, Clear, Delete, Accept, personal fields, new-tab or outside links. He points and says <i>This one's yours to tap.</i></li>
+        <li>Phone: open with the device toolbar at 390 px. Nav links hidden in the menu are reached through the menu button.</li>
+        <li>Take over: while a tour runs, type or say any command (<b>take me to pricing</b>). Luca does that and the tour ends. <b>Next</b> while he is still walking skips the step without doing it.</li>
+        <li>On a chart, <b>explain this chart</b> or <b>what am I looking at</b> hovers the chart and reads its own heading and caption.</li>
+      </ol>
+    </section>
+    <section class="card">
+      <h2>API <span>full contract: qa/ROUND-2.md</span></h2>
+      <pre class="api">LucaAgent.find('vetted vendors')      // {el, score, label}
+LucaAgent.go('vendor', {slug: 'apex-peptide-labs'})
+LucaAgent.run([{do:'tap', target:'nav:pricing'},
+               {do:'say', text:'One plan.'}])
+LucaAgent.perform(LucaAgent.parse('scroll down'))
+LucaAgent.canClick(el)              // {ok, reason}
+LucaAgent.follow = false            // 'grey.v1.follow'
+LucaAgent.busy                      // false as soon as a plan is cancelled
+LucaAgent.on('agent:start', e => e.by)  // 'tour' or 'user': a user plan ends the tour
+LucaTours.start('bid', {mode:'guide'})
+LucaTours.next() · doIt() · stop() · active
+LucaTours.word('do it for me')     // true: a tour took it
+LucaDirector.ask('take me to pricing', {via: 'type'})   // the one ask path (D3)
+LucaDirector.run([{type: 'point', target: 'bidlist'}])
+LucaDirector.menu() · state · setFollow(true) · listen('once')
+LucaStub.handle('take me to pricing')  // lab orb: same as LucaDirector.ask</pre>
+      <p class="note">Notes and integration for the shells, brain and pages: <code>qa/r2/agent/NOTES.md</code>. What pages should add: <code>qa/r2/agent/PAGE-NEEDS.md</code>. Verifier checks (headless, port 9472): <code>qa/r2/agent/verify/</code> (go.sh, break.sh, matrix.sh, and the .js steps).</p>
+    </section>
+  </div>
+</main>
+
+<script src="../../shared/grey-data.js"></script>
+<script src="../../shared/grey-core.js"></script>
+<script src="../luca-agent.js"></script>
+<script src="../luca-tours.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var origin = location.origin, base = new URL('../', location.href).href;   // .../luca/
+
+  /* ---- the loader: same code as the bookmarklet ---- */
+  function loaderSrc() {
+    return '(function(){var b=' + JSON.stringify(base) + ',d=document,w=window,l=[];' +
+      'if(!w.LucaBrain)l.push("luca-brain.js");if(w.LUCA_VOICE_BANK===undefined)l.push("voice/manifest.js");if(!w.LucaVoice)l.push("luca-voice.js");' +
+      'if(!w.LucaAgent)l.push("luca-agent.js");if(!w.LucaTours)l.push("luca-tours.js");if(!w.LucaDirector)l.push("luca-director.js");if(!w.LucaStub)l.push("lab/body-stub.js");' +
+      'l.forEach(function(f){var s=d.createElement("script");s.src=b+f;s.async=false;d.head.appendChild(s);});})()';
+  }
+  $('#bm').href = 'javascript:' + encodeURI(loaderSrc());
+  $('#bm').addEventListener('click', function (e) { e.preventDefault(); $('#status').textContent = 'Drag this to the bookmarks bar, then click it on a page of A, B or C.'; });
+
+  function inject(win) {
+    var tries = 0;
+    (function wait() {
+      var ready = false;
+      try { ready = win.document && win.document.readyState === 'complete' && win.GreyPage && win.Grey; } catch (e) { ready = false; }
+      if (!ready) { if (++tries < 100) setTimeout(wait, 100); else $('#status').textContent = 'The page did not get ready in time.'; return; }
+      try { win.eval(loaderSrc()); $('#status').textContent = 'Loaded into ' + win.location.pathname + '. Tap the orb at the bottom right.'; }
+      catch (e) { $('#status').textContent = 'Could not load into that tab: ' + e.message; }
+    })();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (b) {
+    b.addEventListener('click', function () {
+      var o = b.getAttribute('data-open'), q = ['stub=1'];
+      if (o === 'c') q.unshift('gate=skip');
+      if ($('#trace').checked) q.push('trace=1');
+      if ($('#shells').checked) q.push('shell=show');
+      if ($('#tour').value) q.push('tour=' + $('#tour').value, 'mode=' + $('#mode').value);
+      var win = window.open(origin + '/' + o + '/?' + q.join('&') + '#/', '_blank');
+      if (!win) { $('#status').textContent = 'The pop-up was blocked. Allow pop-ups for this page and try again.'; return; }
+      inject(win);
+    });
+  });
+
+  /* ---- parse playground ---- */
+  var SAMPLES = [
+    'Luca, take me to vetted vendors', 'open the heat map', 'click Apex', 'search for BPC-157', 'scroll down a bit', 'back to top',
+    'where is the bid list', 'explain this chart', 'go back', 'stop following me', 'come here', 'where am I',
+    'which vendor has the best testing for BPC-157?', 'show me the cheapest retatrutide', 'walk me through bidding', 'thanks'
+  ];
+  function show(text) {
+    var c = null; try { c = LucaAgent.parse(text); } catch (e) { c = null; }
+    $('#parsed').innerHTML = !String(text).trim() ? '<span class="n">Type a phrase.</span>' : c
+      ? Object.keys(c).map(function (k) { return '<span class="k">' + k + '</span>: ' + esc(JSON.stringify(c[k])); }).join('\n')
+      : '<span class="n">null: not a page command, so the brain answers it (a question, a tour, a request to add or buy).</span>';
+  }
+  $('#say').addEventListener('input', function () { show(this.value); });
+  $('#samples').innerHTML = SAMPLES.map(function (s) { var n = !LucaAgent.parse(s); return '<button class="chip' + (n ? ' null' : '') + '" type="button">' + esc(s) + '</button>'; }).join('');
+  $('#samples').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; $('#say').value = b.textContent; show(b.textContent); });
+
+  /* ---- tours ---- */
+  var list = LucaTours.list({ page: { route: 'home' } });
+  $('#tour').innerHTML = '<option value="">none</option>' + list.map(function (t) { return '<option value="' + t.id + '">' + esc(t.title) + '</option>'; }).join('');
+  function q(t) { if (typeof t === 'string') return t; if (typeof t.q === 'function') return t.label || 'live pick'; return t.q + (t.within ? ' within ' + t.within : ''); }
+  function line(st) {
+    var s = ''; try { s = typeof st.say === 'function' ? st.say(null) : st.say; } catch (e) { s = ''; }
+    return s;
+  }
+  $('#tours').innerHTML = list.map(function (t) {
+    var steps = LucaTours.steps(t.id);
+    return '<div class="tour"><h3>' + esc(t.title) + ' <small>' + steps.length + ' steps · ' + esc(t.blurb) + '</small><span class="sp"></span>' +
+      '<a class="btn" href="' + origin + '/a/?stub=1&tour=' + t.id + '&mode=show#/" data-tour="' + t.id + '">Run on A</a></h3><ol>' +
+      steps.map(function (st) {
+        return '<li><span class="act">' + esc(st.act) + '</span><b>' + esc(st.title) + '</b>: ' + esc(line(st)) +
+          '<br><code>' + esc((st.targets || []).map(q).join(' | ') || (st.go ? 'go ' + st.go.route : '')) + (st.on ? ' · on ' + st.on : '') + '</code></li>';
+      }).join('') + '</ol></div>';
+  }).join('');
+  $('#tours').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-tour]'); if (!a) return;
+    e.preventDefault();
+    var win = window.open(a.href, '_blank'); if (win) inject(win);
+  });
+})();
+</script>
+</body>
+</html>

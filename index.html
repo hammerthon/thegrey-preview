@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>The Grey · Concept preview: three directions, two Lucas</title>
+<meta name="description" content="Concept preview for The Grey: three complete directions for the marketplace and two takes on Luca, the personal shopper. Demo data, no orders taken.">
+<meta name="theme-color" content="#F6F5F2">
+<link rel="icon" href="shared/img/staging/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="cover/img/molecule.webp" type="image/webp">
+<link rel="stylesheet" href="cover/cover.css">
+<script>document.documentElement.className += ' js';</script>
+<script src="cover/shots/manifest.js"></script>
+<script src="shared/grey-data.js" defer></script>
+<script src="shared/grey-core.js" defer></script>
+<script src="luca/voice/manifest.js" defer></script>
+<script src="cover/cover.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="ribbon" role="note">
+  <span class="ribbon-dot" aria-hidden="true"></span>
+  <span>Concept preview for The Grey <i aria-hidden="true">·</i> demo data <i aria-hidden="true">·</i> no orders taken</span>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#main" aria-label="The Grey concept preview, back to top">
+      <span class="brand-word">The Grey</span>
+      <span class="brand-tag">Concept</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#directions">Directions</a>
+      <a href="#compare">Today vs. concept</a>
+      <a href="#luca">Luca</a>
+      <a href="#review">How to review</a>
+    </nav>
+    <a class="btn btn-ink btn-sm top-cta" href="a/index.html#/home" data-opt-href="#/home">
+      <span>Open <b data-opt-letter>Option A</b></span>
+      <svg class="ico-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-helix" src="cover/img/helix.webp" alt="" width="900" height="620" aria-hidden="true">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Concept preview <i aria-hidden="true">·</i> December 2026</p>
+        <h1 class="display hero-title" id="hero-title">
+          <span class="ln ln-1">The Grey,</span>
+          <em class="ln ln-2 serif">three ways.</em>
+          <span class="ln ln-3">Luca,</span>
+          <em class="ln ln-4 serif">two ways.</em>
+        </h1>
+        <!-- phones and tablets (one-column hero): Luca walks between the headline and the lede (cover.js mounts the stage here at <= 1020px) -->
+        <div class="hero-luca hero-luca--m" data-hero-luca="phone">
+          <div class="hl-stage" aria-hidden="true"></div>
+          <span class="hl-floor" aria-hidden="true"></span>
+          <a class="hl-cap" href="#luca" aria-label="Meet Luca: two characters, one brain"><span class="hl-dot" aria-hidden="true"></span><span class="hl-name" aria-hidden="true"><b>Luca 1</b> Concierge</span></a>
+        </div>
+        <p class="lede">A working concept for the marketplace where research-peptide vendors earn trust. Three complete directions for the site, every screen clickable, and two takes on Luca: a personal shopper who builds your Bid List, finds the best-tested vendor and sends it out to bid.</p>
+        <div class="cta-row">
+          <a class="btn btn-ink" href="#directions">See the three directions
+            <svg class="ico-arrow ico-down" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11M5.5 11 10 15.5 14.5 11"/></svg></a>
+          <a class="btn btn-line" href="#luca">Meet Luca</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img class="hero-molecule" src="cover/img/molecule.webp" alt="" width="900" height="900" aria-hidden="true">
+        <div class="stack" id="stack" aria-hidden="true">
+          <a class="stack-card" data-opt="a" data-pos="0" href="#option-a" tabindex="-1">
+            <span class="stack-screen" data-shot="a-home-desktop" data-mock="a"></span>
+          </a>
+          <a class="stack-card" data-opt="b" data-pos="1" href="#option-b" tabindex="-1">
+            <span class="stack-screen" data-shot="b-home-desktop" data-mock="b"></span>
+          </a>
+          <a class="stack-card" data-opt="c" data-pos="2" href="#option-c" tabindex="-1">
+            <span class="stack-screen" data-shot="c-home-desktop" data-mock="c"></span>
+          </a>
+        </div>
+        <div class="stack-legend" role="group" aria-label="Bring a direction to the front">
+          <p aria-hidden="true">Three directions</p>
+          <button type="button" data-front="a" aria-pressed="false" aria-label="Show Option A, Elevated"><b>A</b>Elevated<span class="lg-bar" aria-hidden="true"></span></button>
+          <button type="button" data-front="b" aria-pressed="false" aria-label="Show Option B, Obsidian"><b>B</b>Obsidian<span class="lg-bar" aria-hidden="true"></span></button>
+          <button type="button" data-front="c" aria-pressed="false" aria-label="Show Option C, Storefront"><b>C</b>Storefront<span class="lg-bar" aria-hidden="true"></span></button>
+        </div>
+        <!-- wider screens: Luca walks the floor under the stack; Luca 2 takes over on each shuffle -->
+        <div class="hero-luca hero-luca--d" data-hero-luca="desk">
+          <div class="hl-stage" aria-hidden="true"></div>
+          <span class="hl-floor" aria-hidden="true"></span>
+          <a class="hl-cap" href="#luca" aria-label="Meet Luca: two characters, one brain"><span class="hl-dot" aria-hidden="true"></span><span class="hl-name" aria-hidden="true"><b>Luca 1</b> Concierge</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEW: BIDDING (round 3, from the Dec 21 call) ============ -->
+  <section class="sec bidnew" id="bidding-new" aria-labelledby="bidnew-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="kicker"><span>New</span>Bidding, the way you described it</p>
+          <h2 class="display h2" id="bidnew-title">Vendors compete. <em class="serif">You never name a price.</em></h2>
+        </div>
+        <p class="sec-intro">Send a list or a whole cart out to bid. Every vendor who stocks all of it gets <b>24 hours</b> to send its own offer: a lower price, a percentage off, free shipping, or a price that beats the lowest listing. Accept one the moment it lands and everyone else is told it was <b>won by another vendor</b>. If nobody wins in 24 hours, it comes back to you: buy at full price or send it out again. In all three directions, with both Lucas.</p>
+      </div>
+      <div class="bn-grid">
+        <article class="bn-card bn-card--lead" data-reveal>
+          <p class="bn-tag">Two designs to choose from</p>
+          <h3 class="bn-t">Live bids</h3>
+          <p class="bn-d">An eBay-style page of what just closed: which vendor won, the items, the total and what the buyer saved. Never the buyer. New wins land while you watch.</p>
+          <div class="bn-links">
+            <a class="btn btn-ink btn-sm" href="a/index.html?bidui=1#/bids-won">Design 1 · Live feed</a>
+            <a class="btn btn-line btn-sm" href="a/index.html?bidui=2#/bids-won">Design 2 · The board</a>
+          </div>
+          <p class="bn-opts">Also in <a href="b/index.html#/bids-won">B</a> and <a href="c/index.html#/bids-won">C</a></p>
+        </article>
+        <article class="bn-card" data-reveal>
+          <p class="bn-tag">At checkout</p>
+          <h3 class="bn-t">Buy now, or send it out to bid</h3>
+          <p class="bn-d">Checkout asks one question: pay the listed prices, or let every vendor who stocks the whole cart compete for it.</p>
+          <p class="bn-opts">Add anything to the cart, then check out in <a href="a/index.html#/compound/retatrutide">A</a>, <a href="b/index.html#/compound/retatrutide">B</a> or <a href="c/index.html#/compound/retatrutide">C</a></p>
+        </article>
+        <article class="bn-card" data-reveal>
+          <p class="bn-tag">The bid room</p>
+          <h3 class="bn-t">A 24-hour clock</h3>
+          <p class="bn-d">Offers land with their terms and savings. Accept, or decline to ask that vendor for a better one. A demo button skips ahead 24 hours.</p>
+          <p class="bn-opts"><a href="a/index.html?luca=1&amp;tour=bid&amp;mode=show#/home">Watch Luca send a list</a></p>
+        </article>
+        <article class="bn-card bn-card--zh" data-reveal>
+          <p class="bn-tag">For vendors · 中文</p>
+          <h3 class="bn-t">The vendor desk</h3>
+          <p class="bn-d">What vendors see: “This buyer sent their list to 5 vendors who stock it. Send your best offer to win it.” In English or Chinese, with Luca speaking Mandarin.</p>
+          <p class="bn-opts">Open it in <a href="a/index.html#/vendor-desk">A</a>, <a href="b/index.html#/vendor-desk">B</a> or <a href="c/index.html#/vendor-desk">C</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DIRECTIONS ============ -->
+  <section class="sec directions" id="directions" aria-labelledby="dir-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="kicker"><span>01</span>The directions</p>
+          <h2 class="display h2" id="dir-title">Three directions. <em class="serif">One marketplace.</em></h2>
+        </div>
+        <p class="sec-intro">Same data in all three: <b data-stat="sub">44 vendors, 25 compounds, 641 listings and 213 lab reports</b>. Same sixteen screens, same Luca. Flip between them with the switcher in the bottom-left corner of every page; you stay on the screen you were on.</p>
+      </div>
+
+      <div class="opts" data-carousel="opts">
+        <!-- A -->
+        <article class="opt opt--a" id="option-a" aria-labelledby="opt-a-title" data-reveal>
+          <a class="opt-preview" href="a/index.html#/home" tabindex="-1" aria-hidden="true">
+            <span class="frame">
+              <span class="frame-bar"><i></i><i></i><i></i><span class="frame-url">thegrey.io</span></span>
+              <span class="frame-view" data-shot="a-home-desktop" data-full="a-home-desktop-full" data-mock="a"></span>
+            </span>
+            <span class="phone" data-shot="a-home-phone" data-mock="a" data-device="phone"></span>
+            <span class="scroll-hint">Hover to scroll the home page</span>
+          </a>
+          <div class="opt-body">
+            <p class="opt-kicker"><span class="opt-letter">A</span>Option A</p>
+            <h3 class="opt-title" id="opt-a-title">Elevated</h3>
+            <p class="opt-tag">Today’s Figma, perfected.</p>
+            <p class="opt-desc">Everything the team already designed, finished to a luxury standard. Same off-white canvas, charcoal blocks, all-caps headlines and glass molecules, with far more polish, motion and depth.</p>
+            <details class="opt-more" open>
+              <summary class="opt-h">What’s new<svg class="opt-more-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></summary>
+              <ul class="opt-list">
+                <li>Editorial type; glass molecules that tilt</li>
+                <li>A live ticker: bids won, lab reports, new vendors</li>
+                <li>Animated Grey Score rings with hover breakdowns</li>
+                <li>Vendor filters that answer instantly</li>
+                <li>A bid board and heat map you can play with</li>
+              </ul>
+            </details>
+            <div class="opt-actions">
+              <a class="btn btn-ink" href="a/index.html#/home">Open Option A
+                <svg class="ico-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+              <span class="opt-luca"><span>Open with</span>
+                <a href="a/index.html?luca=1#/home" aria-label="Open Option A with Luca 1, Concierge">Luca 1</a>
+                <a href="a/index.html?luca=2#/home" aria-label="Open Option A with Luca 2, Scout">Luca 2</a></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- B -->
+        <article class="opt opt--b" id="option-b" aria-labelledby="opt-b-title" data-reveal style="--d:.08s">
+          <a class="opt-preview" href="b/index.html#/home" tabindex="-1" aria-hidden="true">
+            <span class="frame">
+              <span class="frame-bar"><i></i><i></i><i></i><span class="frame-url">thegrey.io</span></span>
+              <span class="frame-view" data-shot="b-home-desktop" data-full="b-home-desktop-full" data-mock="b"></span>
+            </span>
+            <span class="phone" data-shot="b-home-phone" data-mock="b" data-device="phone"></span>
+            <span class="scroll-hint">Hover to scroll the home page</span>
+          </a>
+          <div class="opt-body">
+            <p class="opt-kicker"><span class="opt-letter">B</span>Option B</p>
+            <h3 class="opt-title" id="opt-b-title">Obsidian</h3>
+            <p class="opt-tag">A completely new direction.</p>
+            <p class="opt-desc">A dark, quiet private exchange for verified supply. Near-black and graphite, platinum type, one restrained accent, and a layout built around the market itself.</p>
+            <details class="opt-more" open>
+              <summary class="opt-h">What’s new<svg class="opt-more-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></summary>
+              <ul class="opt-list">
+                <li>A market board: compounds as instruments</li>
+                <li>Order-book ladders of vendor offers</li>
+                <li>Vendor dossiers with a six-axis score radar</li>
+                <li>An auction room where bids land live</li>
+                <li>A dotted globe of buyer activity; ⌘K search</li>
+              </ul>
+            </details>
+            <div class="opt-actions">
+              <a class="btn btn-light" href="b/index.html#/home">Open Option B
+                <svg class="ico-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+              <span class="opt-luca"><span>Open with</span>
+                <a href="b/index.html?luca=1#/home" aria-label="Open Option B with Luca 1, Concierge">Luca 1</a>
+                <a href="b/index.html?luca=2#/home" aria-label="Open Option B with Luca 2, Scout">Luca 2</a></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- C -->
+        <article class="opt opt--c" id="option-c" aria-labelledby="opt-c-title" data-reveal style="--d:.16s">
+          <a class="opt-preview" href="c/index.html#/home" tabindex="-1" aria-hidden="true">
+            <span class="frame">
+              <span class="frame-bar"><i></i><i></i><i></i><span class="frame-url">thegrey.io</span></span>
+              <span class="frame-view" data-shot="c-home-desktop" data-full="c-home-desktop-full" data-mock="c"></span>
+            </span>
+            <span class="phone" data-shot="c-home-phone" data-mock="c" data-device="phone"></span>
+            <span class="scroll-hint">Hover to scroll the home page</span>
+          </a>
+          <div class="opt-body">
+            <p class="opt-kicker"><span class="opt-letter">C</span>Option C</p>
+            <h3 class="opt-title" id="opt-c-title">Storefront</h3>
+            <p class="opt-tag">A compound-first store.</p>
+            <p class="opt-desc">Our compound-first storefront setup, rebuilt as a marketplace. Shop by compound, see every vendor’s offer with its lab report, and check out across vendors in one go.</p>
+            <details class="opt-more" open>
+              <summary class="opt-h">What’s new<svg class="opt-more-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></summary>
+              <ul class="opt-list">
+                <li>A catalog by compound, with vial renders</li>
+                <li>A lab report on every listing</li>
+                <li>One cart across vendors, or turn it into a bid</li>
+                <li>A research-use checkout; no payment taken</li>
+                <li>Order tracking and plain-English policies</li>
+              </ul>
+            </details>
+            <div class="opt-actions">
+              <a class="btn btn-ink" href="c/index.html#/home">Open Option C
+                <svg class="ico-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+              <span class="opt-luca"><span>Open with</span>
+                <a href="c/index.html?luca=1#/home" aria-label="Open Option C with Luca 1, Concierge">Luca 1</a>
+                <a href="c/index.html?luca=2#/home" aria-label="Open Option C with Luca 2, Scout">Luca 2</a></span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="car-dots" data-dots-for="opts" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ TODAY VS. CONCEPT ============ -->
+  <section class="sec compare" id="compare" aria-labelledby="cmp-title">
+    <div class="wrap cmp-layout">
+      <div class="cmp-side">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="kicker"><span>02</span>Today vs. concept</p>
+          <h2 class="display h2" id="cmp-title">Today, <em class="serif">and next.</em></h2>
+        </div>
+        <p class="sec-intro">Drag the line: today’s staging site on the left, the concept on the right. Pick a screen and a direction.</p>
+      </div>
+
+      <div class="cmp-controls" data-reveal>
+        <div class="seg seg-page" role="group" aria-label="Screen">
+          <button type="button" class="seg-btn" data-cmp-page="home" aria-pressed="true">Home</button>
+          <button type="button" class="seg-btn" data-cmp-page="vendors" aria-pressed="false">Vendors</button>
+          <button type="button" class="seg-btn" data-cmp-page="vendor" aria-pressed="false">Vendor page</button>
+          <button type="button" class="seg-btn" data-cmp-page="bid" aria-pressed="false">Bidding</button>
+        </div>
+        <div class="seg seg-opt" role="group" aria-label="Direction">
+          <button type="button" class="seg-btn" data-set-opt="a" aria-pressed="true" aria-label="Option A, Elevated"><b>A</b><span>Elevated</span></button>
+          <button type="button" class="seg-btn" data-set-opt="b" aria-pressed="false" aria-label="Option B, Obsidian"><b>B</b><span>Obsidian</span></button>
+          <button type="button" class="seg-btn" data-set-opt="c" aria-pressed="false" aria-label="Option C, Storefront"><b>C</b><span>Storefront</span></button>
+        </div>
+        <div class="seg seg-dev" role="group" aria-label="Device">
+          <button type="button" class="seg-btn" data-cmp-dev="desktop" aria-pressed="true" aria-label="Desktop">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="10" rx="1.5"/><path d="M7 17h6"/></svg><span>Desktop</span></button>
+          <button type="button" class="seg-btn" data-cmp-dev="phone" aria-pressed="false" aria-label="Phone">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 15h2"/></svg><span>Phone</span></button>
+        </div>
+      </div>
+
+      <p class="cmp-cap" data-reveal><span class="cmp-cap-page" id="cmp-cap">Same promise, a sharper first screen: live market data and Luca up front.</span>
+        <a class="link-arrow" id="cmp-open" href="a/index.html#/home"><span id="cmp-open-label">Open this screen</span> <svg class="ico-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></p>
+      </div>
+
+      <figure class="cmp" id="cmp" data-device="desktop" aria-label="Today’s staging site and the concept, side by side" aria-describedby="cmp-cap" data-reveal>
+        <div class="cmp-frame">
+          <div class="cmp-bar" aria-hidden="true"><i></i><i></i><i></i><span class="cmp-url"><span class="cmp-url-l">staging.thegrey.io</span><span class="cmp-url-r">concept preview</span></span></div>
+          <div class="cmp-view" id="cmp-view">
+            <div class="cmp-layer cmp-after" id="cmp-after"></div>
+            <div class="cmp-layer cmp-before" id="cmp-before"><img id="cmp-before-img" src="cover/img/staging-home-desktop.jpg" alt="Today’s staging site: home page" width="1440" height="900" loading="lazy" decoding="async"></div>
+            <span class="cmp-tag cmp-tag-l" aria-hidden="true">Today</span>
+            <span class="cmp-tag cmp-tag-r" aria-hidden="true" id="cmp-tag-r">Option A · Elevated</span>
+            <div class="cmp-handle" id="cmp-handle" role="slider" tabindex="0" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half today, half concept" aria-controls="cmp-view">
+              <span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ LUCA ============ -->
+  <section class="sec luca" id="luca" aria-labelledby="luca-title">
+    <div class="luca-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="kicker kicker--dark"><span>03</span>Luca</p>
+          <h2 class="display h2" id="luca-title">Meet Luca. <em class="serif">Your personal shopper.</em></h2>
+        </div>
+        <blockquote class="luca-quote">
+          <p>“Want me to send this out to bid to these <span class="q-num">5 vendors</span> that have everything on your list?”</p>
+          <footer>Luca, after you add two compounds to a Bid List</footer>
+        </blockquote>
+      </div>
+
+      <div class="luca-grid">
+        <article class="lc lc--1" aria-labelledby="lc1-title" data-reveal>
+          <div class="stage" data-stage="luca/luca-1/stage.html" data-n="1">
+            <div class="stage-ph" aria-hidden="true"><span class="ph-orb"></span><span class="ph-floor"></span><span class="ph-txt">Concierge is getting dressed</span></div>
+          </div>
+          <div class="lc-body">
+            <p class="lc-kicker"><span class="lc-n">1</span>Luca 1</p>
+            <h3 class="lc-title" id="lc1-title">Concierge</h3>
+            <p class="lc-desc">The walker. A sharp-dressed personal shopper in a tailored jacket and clean sneakers, with a cool silver-blue glow. He strolls along the bottom of the page in profile, hops up onto the card he’s talking about and points at it.</p>
+            <ul class="lc-traits">
+              <li>Walks the page and climbs onto content</li>
+              <li>His shopping bag fills as your list grows</li>
+              <li>Pick him up and drop him anywhere</li>
+            </ul>
+            <a class="btn btn-light" href="a/index.html?luca=1#/home" data-luca-open="1">Open with Luca 1
+              <svg class="ico-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </div>
+        </article>
+
+        <article class="lc lc--2" aria-labelledby="lc2-title" data-reveal style="--d:.1s">
+          <div class="stage" data-stage="luca/luca-2/stage.html" data-n="2">
+            <div class="stage-ph" aria-hidden="true"><span class="ph-orb"></span><span class="ph-floor"></span><span class="ph-txt">Scout is warming up</span></div>
+          </div>
+          <div class="lc-body">
+            <p class="lc-kicker"><span class="lc-n">2</span>Luca 2</p>
+            <h3 class="lc-title" id="lc2-title">Scout</h3>
+            <p class="lc-desc">The free-roamer. Younger, bouncier, a little mischievous, with a mint glow that echoes The Grey’s “verified” green. He walks the page in profile for short hops, flies on his hover-board for long ones, and scans whatever you drop him on.</p>
+            <ul class="lc-traits">
+              <li>Walks, or flies anywhere on his board</li>
+              <li>Drag him onto a card and he scans it</li>
+              <li>Tour mode: section by section, narrated</li>
+            </ul>
+            <a class="btn btn-light" href="a/index.html?luca=2#/home" data-luca-open="2">Open with Luca 2
+              <svg class="ico-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- What Luca does: four beats, a line to say out loud, and live tours (deep links start a tour in a direction) -->
+      <section class="does" id="luca-does" aria-labelledby="does-title" data-reveal>
+        <div class="does-head">
+          <div>
+            <p class="does-kicker">What Luca does</p>
+            <h3 class="does-title" id="does-title">He doesn’t just answer. <span>He takes you there.</span></h3>
+            <p class="does-sub">Tap him, talk to him, or let him lead. Both Lucas do all four, in all three directions.</p>
+          </div>
+          <div class="say">
+            <span class="say-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></span>
+            <p class="say-label">Try saying</p>
+            <p class="say-q">“Luca, take me to vetted vendors.”</p>
+            <p class="say-foot"><span>He walks to Vendors and taps it for you.</span>
+              <a class="say-go" data-route="#/home" data-ask="Take me to vetted vendors" href="a/index.html?luca=1&amp;ask=Take%20me%20to%20vetted%20vendors#/home">Try it<svg class="ico-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></p>
+          </div>
+        </div>
+
+        <ol class="beats">
+          <li class="beat">
+            <span class="beat-art" aria-hidden="true">
+              <svg class="v v-walk" viewBox="16 6 128 76" focusable="false">
+                <rect class="v-frame" x="20.5" y="8.5" width="119" height="71" rx="7"/>
+                <path class="v-line" d="M20.5 21.5h119"/>
+                <path class="v-faint" d="M28 15h13M104 15h6M115 15h6M126 15h6"/>
+                <rect class="v-card" x="30.5" y="36.5" width="38" height="25" rx="3"/>
+                <rect class="v-card" x="78.5" y="36.5" width="51" height="25" rx="3"/>
+                <path class="v-faint" d="M36 44h19M36 49h25M36 54h13"/>
+                <path class="v-chart" d="M84 56l8-6 7 3 9-9 8 4 9-7"/>
+                <path class="v-trail" d="M28 73H64Q74 73 78 54Q81 33 90 33H117Q126 33 127.5 25L129 17"/>
+                <circle class="v-goal" cx="129" cy="15" r="6"/>
+                <g class="v-luca"><circle r="3.4"/></g>
+              </svg>
+            </span>
+            <p class="beat-n">01</p>
+            <h4 class="beat-t">Walks anywhere</h4>
+            <p class="beat-tag">The whole page, drawers too</p>
+            <p class="beat-d">The header, a card halfway down, a chart, a drawer. He scrolls there and walks over: Luca&nbsp;1 climbs, Luca&nbsp;2&nbsp;flies.</p>
+          </li>
+          <li class="beat">
+            <span class="beat-art" aria-hidden="true">
+              <svg class="v v-tap" viewBox="16 6 128 76" focusable="false">
+                <rect class="v-btn" x="20.5" y="32.5" width="115" height="24" rx="12"/>
+                <rect class="v-btn-fill" x="20.5" y="32.5" width="115" height="24" rx="12"/>
+                <text class="v-btn-t" x="64" y="47.4" text-anchor="middle">Vetted vendors</text>
+                <circle class="v-ripple" cx="119" cy="44.5" r="9"/>
+                <circle class="v-ripple v-ripple--2" cx="119" cy="44.5" r="9"/>
+                <g class="v-luca"><circle r="3.4"/></g>
+              </svg>
+            </span>
+            <p class="beat-n">02</p>
+            <h4 class="beat-t">Does it for you</h4>
+            <p class="beat-tag">Taps for you</p>
+            <p class="beat-d">Say “open Apex” and he taps it for you: a visible tap, then the real click. Orders, attestations and forms stay yours.</p>
+          </li>
+          <li class="beat">
+            <span class="beat-art" aria-hidden="true">
+              <svg class="v v-talk" viewBox="16 6 128 76" focusable="false">
+                <circle class="v-mic-pulse" cx="44" cy="45" r="18"/>
+                <circle class="v-mic-ring" cx="44" cy="45" r="18"/>
+                <rect class="v-stroke" x="39.5" y="33.5" width="9" height="15" rx="4.5"/>
+                <path class="v-stroke" d="M35 45.5a9 9 0 0 0 18 0M44 54.5V58"/>
+                <g class="v-bars">
+                  <rect x="74" y="35" width="3" height="20" rx="1.5" style="--k:.45;--dl:-.1s"/>
+                  <rect x="81" y="35" width="3" height="20" rx="1.5" style="--k:.8;--dl:-.5s"/>
+                  <rect x="88" y="35" width="3" height="20" rx="1.5" style="--k:1;--dl:-.25s"/>
+                  <rect x="95" y="35" width="3" height="20" rx="1.5" style="--k:.65;--dl:-.7s"/>
+                  <rect x="102" y="35" width="3" height="20" rx="1.5" style="--k:.9;--dl:-.35s"/>
+                  <rect x="109" y="35" width="3" height="20" rx="1.5" style="--k:.55;--dl:-.6s"/>
+                  <rect x="116" y="35" width="3" height="20" rx="1.5" style="--k:.75;--dl:-.15s"/>
+                  <rect x="123" y="35" width="3" height="20" rx="1.5" style="--k:.4;--dl:-.45s"/>
+                </g>
+                <text class="v-wake" x="100" y="24" text-anchor="middle">“Luca…”</text>
+              </svg>
+            </span>
+            <p class="beat-n">03</p>
+            <h4 class="beat-t">Talk to him</h4>
+            <p class="beat-tag">Mic, or the wake word “Luca”</p>
+            <p class="beat-d">Tap the mic and just say it. Hands-free, he wakes when you say his name. Tap him for suggestions.</p>
+          </li>
+          <li class="beat">
+            <span class="beat-art" aria-hidden="true">
+              <svg class="v v-guide" viewBox="16 6 128 76" focusable="false">
+                <path class="v-rail" d="M36 44H124"/>
+                <path class="v-prog" d="M36 44H124" pathLength="100"/>
+                <circle class="v-ring v-ring--1" cx="36" cy="44" r="10"/>
+                <circle class="v-ring v-ring--2" cx="80" cy="44" r="10"/>
+                <circle class="v-ring v-ring--3" cx="124" cy="44" r="10"/>
+                <circle class="v-node v-node--1" cx="36" cy="44" r="5"/>
+                <circle class="v-node v-node--2" cx="80" cy="44" r="5"/>
+                <circle class="v-node v-node--3" cx="124" cy="44" r="5"/>
+                <text class="v-lbl" x="36" y="68" text-anchor="middle">SEARCH</text>
+                <text class="v-lbl" x="80" y="68" text-anchor="middle">BID LIST</text>
+                <text class="v-lbl" x="124" y="68" text-anchor="middle">SEND</text>
+              </svg>
+            </span>
+            <p class="beat-n">04</p>
+            <h4 class="beat-t">Walks you through it</h4>
+            <p class="beat-tag">Show me · Guide me</p>
+            <p class="beat-d">Bidding, buying, judging a vendor. Show me: he does each step and narrates. Guide me: he points, you tap.</p>
+          </li>
+        </ol>
+
+        <div class="demos">
+          <div class="demos-head">
+            <p class="demos-h"><b>Live demos</b><span>Each one opens a direction with the tour already running.</span></p>
+            <p class="voice-note" data-voice-note>
+              <svg class="voice-ico" viewBox="0 0 22 16" aria-hidden="true"><path d="M2 6.5v3M6 4v8M10 1.5v13M14 4.5v7M18 6v4"/></svg>
+              <span>Luca speaks in a premium studio voice, cast for each character. Every line is captioned.</span>
+              <b class="voice-on">Sound on</b>
+            </p>
+          </div>
+          <ul class="demo-grid" data-carousel="demos">
+            <li class="demo demo--a">
+              <p class="demo-top"><span class="demo-opt"><b>A</b>Elevated</span><span class="demo-who" data-n="1">Luca 1</span></p>
+              <h4 class="demo-t">How bidding works</h4>
+              <p class="demo-path">Search <i aria-hidden="true">›</i> Bid&nbsp;List <i aria-hidden="true">›</i> Send&nbsp;to&nbsp;top&nbsp;5 <i aria-hidden="true">›</i> Live&nbsp;bids</p>
+              <p class="demo-note">Offers land live from the top 5 vendors, each with its own terms. Accepting one stays yours.</p>
+              <div class="demo-go">
+                <a class="demo-btn is-main" href="a/index.html?luca=1&amp;tour=bid&amp;mode=show#/home" aria-label="Show me how bidding works: Option A, Luca 1 does each step"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6 3.5 2.2Z"/></svg>Show me</a>
+                <a class="demo-btn" href="a/index.html?luca=1&amp;tour=bid&amp;mode=guide#/home" aria-label="Guide me through bidding: Option A, Luca 1 points and you tap">Guide me</a>
+              </div>
+            </li>
+            <li class="demo demo--b">
+              <p class="demo-top"><span class="demo-opt"><b>B</b>Obsidian</span><span class="demo-who" data-n="2">Luca 2</span></p>
+              <h4 class="demo-t">Judge a vendor</h4>
+              <p class="demo-path">Vendors <i aria-hidden="true">›</i> Grey&nbsp;Score <i aria-hidden="true">›</i> Lab&nbsp;reports <i aria-hidden="true">›</i> Ratings</p>
+              <p class="demo-note">He points at each stop and waits for your tap, or for “Do it for me.”</p>
+              <div class="demo-go">
+                <a class="demo-btn" href="b/index.html?luca=2&amp;tour=vendor&amp;mode=show#/home" aria-label="Show me how to judge a vendor: Option B, Luca 2 does each step"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6 3.5 2.2Z"/></svg>Show me</a>
+                <a class="demo-btn is-main" href="b/index.html?luca=2&amp;tour=vendor&amp;mode=guide#/home" aria-label="Guide me through judging a vendor: Option B, Luca 2 points and you tap">Guide me</a>
+              </div>
+            </li>
+            <li class="demo demo--c">
+              <p class="demo-top"><span class="demo-opt"><b>C</b>Storefront</span><span class="demo-who" data-n="1">Luca 1</span></p>
+              <h4 class="demo-t">Buy the best-tested offer</h4>
+              <p class="demo-path">Compound <i aria-hidden="true">›</i> Best&nbsp;tested <i aria-hidden="true">›</i> Cart <i aria-hidden="true">›</i> Checkout</p>
+              <p class="demo-note">Opens after the 21+ research-use check. He stops before attestation and the order.</p>
+              <div class="demo-go">
+                <a class="demo-btn is-main" href="c/index.html?luca=1&amp;tour=buy&amp;mode=show#/home" aria-label="Show me how to buy from the best-tested vendor: Option C, Luca 1 does each step after the entry check, and stops before attestation and the order"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6 3.5 2.2Z"/></svg>Show me</a>
+                <a class="demo-btn" href="c/index.html?luca=1&amp;tour=buy&amp;mode=guide#/home" aria-label="Guide me through buying from the best-tested vendor: Option C, Luca 1 points and you tap">Guide me</a>
+              </div>
+            </li>
+          </ul>
+          <div class="car-dots car-dots--dark" data-dots-for="demos" hidden></div>
+        </div>
+      </section>
+
+      <ul class="caps" data-reveal aria-label="What else Luca handles">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>Personal shopper</b><span>Finds it, prices it, builds the cart.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/><path d="m17 16 2 2 3-4"/></svg><b>Bid Lists, sent</b><span>To the vendors who have all of it.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg><b>Best testing</b><span>Ranks by lab reports; shows sources.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.5-3.5-8.5s1-5.9 3.5-8.5Z"/></svg><b>Who carries what</b><span>Stock, sizes, minimums, shipping.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H18v13H6.5A1.5 1.5 0 0 0 5 18.5v-13Z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H18M9 8.5h5"/></svg><b>By the book</b><span>Research use only; never dosing advice.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="M12 8v5M12 16.5v.01"/></svg><b>Handles escalations</b><span>A late order becomes a ticket.</span></li>
+      </ul>
+
+      <div class="try" id="try" data-reveal>
+        <div class="try-head">
+          <div>
+            <h3 class="try-title">Ask him something real.</h3>
+            <p class="try-sub">Each question opens a direction with Luca already asking it. Both Lucas share one brain, so the answers match what the demo data says below.</p>
+          </div>
+          <div class="seg seg-opt seg--dark" role="group" aria-label="Open the questions in">
+            <span class="seg-label" aria-hidden="true">Open in</span>
+            <button type="button" class="seg-btn" data-set-opt="a" aria-pressed="true" aria-label="Option A, Elevated"><b>A</b><span>Elevated</span></button>
+            <button type="button" class="seg-btn" data-set-opt="b" aria-pressed="false" aria-label="Option B, Obsidian"><b>B</b><span>Obsidian</span></button>
+            <button type="button" class="seg-btn" data-set-opt="c" aria-pressed="false" aria-label="Option C, Storefront"><b>C</b><span>Storefront</span></button>
+          </div>
+        </div>
+        <div class="try-grid" data-carousel="try">
+          <article class="ask" data-ask="Put 50 Retatrutide 10mg and 20 BPC-157 on a bid list and send it to the top 5 vendors" data-route="#/bidding">
+            <p class="ask-tag">Bid List</p>
+            <p class="ask-q">“Put 50 Retatrutide 10mg and 20 BPC-157 on a bid list and send it to the top 5 vendors.”</p>
+            <p class="ask-a"><span class="ask-a-label">From the data</span><span data-answer="bid">8 vendors stock both in 10mg, all at Grey Score 5.0 or better. Lowest list total: $9,724 (Evergreen Peptides). Luca sends it to the 5 best-value vendors and their bids land live.</span></p>
+            <div class="ask-go"><a class="ask-btn" data-n="1" href="a/index.html?luca=1#/bidding">Ask Luca 1</a><a class="ask-btn" data-n="2" href="a/index.html?luca=2#/bidding">Ask Luca 2</a></div>
+          </article>
+          <article class="ask" data-ask="Which vendor has the best testing for Tirzepatide?" data-route="#/compound/tirzepatide">
+            <p class="ask-tag">Testing</p>
+            <p class="ask-q">“Which vendor has the best testing for Tirzepatide?”</p>
+            <p class="ask-a"><span class="ask-a-label">From the demo lab reports</span><span data-answer="tested">Fjord Peptides: 99.6% purity on its demo report from Vanguard Analytics. Harbor Bio Labs ties at 99.6% (MZ Biolabs).</span></p>
+            <div class="ask-go"><a class="ask-btn" data-n="1" href="a/index.html?luca=1#/compound/tirzepatide">Ask Luca 1</a><a class="ask-btn" data-n="2" href="a/index.html?luca=2#/compound/tirzepatide">Ask Luca 2</a></div>
+          </article>
+          <article class="ask" data-ask="Who sells Retatrutide for the least per mg?" data-route="#/compound/retatrutide">
+            <p class="ask-tag">Price</p>
+            <p class="ask-q">“Who sells Retatrutide for the least per mg?”</p>
+            <p class="ask-a"><span class="ask-a-label">From the data</span><span data-answer="cheapest">Westfield Peptides at $17.07/mg on the 10mg vial, in stock, lab report from Jun 2026.</span></p>
+            <div class="ask-go"><a class="ask-btn" data-n="1" href="a/index.html?luca=1#/compound/retatrutide">Ask Luca 1</a><a class="ask-btn" data-n="2" href="a/index.html?luca=2#/compound/retatrutide">Ask Luca 2</a></div>
+          </article>
+        </div>
+        <div class="car-dots car-dots--dark" data-dots-for="try" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO REVIEW ============ -->
+  <section class="sec review" id="review" aria-labelledby="review-title">
+    <img class="review-art" src="cover/img/chromosome.webp" alt="" width="700" height="700" loading="lazy" decoding="async" aria-hidden="true">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="kicker"><span>04</span>How to review</p>
+          <h2 class="display h2" id="review-title">Start anywhere. <em class="serif">Flip any time.</em></h2>
+        </div>
+      </div>
+
+      <div class="rv-grid">
+        <div class="flip" data-reveal>
+          <h3>Flip with the switcher</h3>
+          <p>Bottom-left on every page. Change the direction or the Luca and you stay on the same screen.</p>
+          <div class="pill-demo" aria-hidden="true">
+            <div class="pd-panel">
+              <span class="pd-row is-cur"><b class="t-a">A</b>Elevated</span>
+              <span class="pd-row"><b class="t-b">B</b>Obsidian</span>
+              <span class="pd-row"><b class="t-c">C</b>Storefront</span>
+              <span class="pd-seg"><i class="is-on">Luca 1</i><i>Luca 2</i></span>
+            </div>
+            <span class="pd-pill"><span class="pd-g">G</span><span class="pd-brand">The Grey · Concept</span><span class="pd-state"><b>A</b>Luca 1</span></span>
+          </div>
+        </div>
+
+        <div class="jump" data-reveal style="--d:.06s">
+          <div class="jump-head">
+            <h3 class="jump-title">Jump straight to a screen</h3>
+            <div class="seg seg-opt" role="group" aria-label="Direction for screen links">
+              <button type="button" class="seg-btn" data-set-opt="a" aria-pressed="true" aria-label="Option A, Elevated"><b>A</b><span>Elevated</span></button>
+              <button type="button" class="seg-btn" data-set-opt="b" aria-pressed="false" aria-label="Option B, Obsidian"><b>B</b><span>Obsidian</span></button>
+              <button type="button" class="seg-btn" data-set-opt="c" aria-pressed="false" aria-label="Option C, Storefront"><b>C</b><span>Storefront</span></button>
+            </div>
+          </div>
+          <ul class="routes" id="routes">
+            <li><a data-route="#/home" href="a/index.html#/home"><span class="rt-t">Home</span><span class="rt-d">The market and Luca up front</span></a></li>
+            <li><a data-route="#/vendors" href="a/index.html#/vendors"><span class="rt-t">Vendor directory</span><span class="rt-d">Filters that answer instantly</span></a></li>
+            <li><a data-route="#/vendor/ember-research-co" data-route-top-vendor href="a/index.html#/vendor/ember-research-co"><span class="rt-t">Grey Score breakdown</span><span class="rt-d">Six weighted dimensions</span></a></li>
+            <li><a data-route="#/compounds" href="a/index.html#/compounds"><span class="rt-t">Compounds</span><span class="rt-d">The catalog and market board</span></a></li>
+            <li><a data-route="#/compound/retatrutide" href="a/index.html#/compound/retatrutide"><span class="rt-t">Compound page</span><span class="rt-d">Every vendor’s offer, side by side</span></a></li>
+            <li><a data-route="#/bidding" href="a/index.html#/bidding"><span class="rt-t">Bidding</span><span class="rt-d">One Bid List, many vendors</span></a></li>
+            <li><a class="rt-luca" data-route="#/bidding" data-ask="Put 50 Retatrutide 10mg and 20 BPC-157 on a bid list and send it to the top 5 vendors" href="a/index.html?luca=1#/bidding"><span class="rt-t">Live bid room</span><span class="rt-d">Luca sends a list; bids land</span></a></li>
+            <li><a data-route="#/bids-won" href="a/index.html#/bids-won"><span class="rt-t">Live bids</span><span class="rt-d">Who won, the total, the savings</span></a></li>
+            <li><a data-route="#/vendor-desk" href="a/index.html#/vendor-desk"><span class="rt-t">Vendor desk</span><span class="rt-d">What vendors see, in English or 中文</span></a></li>
+            <li><a data-route="#/intelligence" href="a/index.html#/intelligence"><span class="rt-t">Intelligence</span><span class="rt-d">Signals, rankings, heat map</span></a></li>
+            <li><a data-route="#/coas" href="a/index.html#/coas"><span class="rt-t">Lab-report library</span><span class="rt-d">Every demo lab report</span></a></li>
+            <li><a data-route="#/pricing" href="a/index.html#/pricing"><span class="rt-t">Vendor pricing</span><span class="rt-d">$2,000/month + 15% on closed bids</span></a></li>
+            <li><a data-route="#/apply" href="a/index.html#/apply"><span class="rt-t">Vendor application</span><span class="rt-d">A demo multi-step form</span></a></li>
+            <li><a data-route="#/cart" href="a/index.html#/cart"><span class="rt-t">Cart</span><span class="rt-d">One cart across vendors</span></a></li>
+            <li><a data-route="#/checkout" href="a/index.html#/checkout"><span class="rt-t">Checkout</span><span class="rt-d">Listed prices, or send it out to bid</span></a></li>
+            <li><a data-route="#/track" href="a/index.html#/track"><span class="rt-t">Order tracking</span><span class="rt-d">A timeline per vendor order</span></a></li>
+            <li><a class="rt-luca" data-route="#/track" data-ask="My order from Apex Peptide Labs is late. Can you escalate it?" href="a/index.html?luca=1#/track"><span class="rt-t">Escalation</span><span class="rt-d">Luca opens a support ticket</span></a></li>
+          </ul>
+          <p class="jump-note"><span class="rt-dot" aria-hidden="true"></span>Luca acts on these for you when the page opens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <p class="foot-word">The Grey</p>
+        <p class="foot-line">Trust isn’t given. <em class="serif">It’s verified.</em></p>
+      </div>
+      <nav class="foot-nav" aria-label="Open the preview">
+        <div>
+          <p class="foot-h">Directions</p>
+          <a href="a/index.html#/home">A · Elevated</a>
+          <a href="b/index.html#/home">B · Obsidian</a>
+          <a href="c/index.html#/home">C · Storefront</a>
+        </div>
+        <div>
+          <p class="foot-h">Luca</p>
+          <a href="a/index.html?luca=1#/home" data-luca-open="1">1 · Concierge</a>
+          <a href="a/index.html?luca=2#/home" data-luca-open="2">2 · Scout</a>
+          <a href="#main">Back to top</a>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-notes">
+      <p class="foot-ruo"><b>Research use only.</b> For laboratory research use only. Not for human or veterinary use, and not for diagnostic or therapeutic use. Products listed have not been approved by the FDA. Each COA covers one lot.</p>
+      <p>Concept preview for The Grey · demo data · no orders taken. Demo vendors are not real. Score breakdowns, ratings, response times and heat-map values are illustrative. Lab names come from the staging dataset; the results are demo reports. Checkout in this preview never takes payment and never asks for card details.</p>
+      <p class="foot-small"><span data-captured>Prepared for The Grey, December 2026.</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
